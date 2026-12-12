@@ -16,6 +16,7 @@ yeast-isobutanol-rnaseq-repro/
 ├── env/                  -> Environment created to recreate the paper (for FAIR principles)
 │   └── README.md
 ├── .gitignore
+├── paper.pdf
 └── README.md
 ```
 
