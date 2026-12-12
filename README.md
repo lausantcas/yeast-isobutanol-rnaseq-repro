@@ -21,6 +21,8 @@ yeast-isobutanol-rnaseq-repro/
 
 ## Version Control & Using Environment
 
+Instruction on how to use the environment we created to follow FAIR principles for reproducibility can be found in the `README.md` within the `env/` folder.
+
 **Software versions used:**
 
 By the paper:
