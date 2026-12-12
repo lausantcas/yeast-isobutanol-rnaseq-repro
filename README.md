@@ -59,3 +59,8 @@ Reference: Kuroda, K., Hammer, S. K., Watanabe, Y., Montaño López, J., et al. 
 ## Authorship Statement of Contributors
 
 > TBD
+>
+> Contributors:
+> - Laura Santos Casas
+> - Afnan Amaireh
+> - Luxjan Ketheeswaran
