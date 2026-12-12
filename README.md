@@ -41,7 +41,7 @@ By us:
 
 ## Running the Scripts
 
-*how to run the scripts, any special indications on any steps, ie what is necessary to follow our methods*
+*how to run the scripts, any special indications on any steps, ie what is necessary to be able follow our methods/run our code/achieve our results*
 
 ## REPORT (⚠️ Remove section prior to submission)
 
