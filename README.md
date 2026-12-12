@@ -1,6 +1,6 @@
 # RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)
 
-*short intro to repo & project, include aims*
+> *short intro to repo & project, include aims*
 
 **Contents of this respository:**
 
@@ -41,7 +41,7 @@ By us:
 
 ## Running the Scripts
 
-*how to run the scripts, any special indications on any steps, ie what is necessary to be able follow our methods/run our code/achieve our results*
+> *how to run the scripts, any special indications on any steps, ie what is necessary to be able follow our methods/run our code/achieve our results*
 
 ## REPORT (⚠️ Remove section prior to submission)
 
