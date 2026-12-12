@@ -37,7 +37,7 @@ By the paper:
 By us:
 > TBD
 
-## Running the scripts
+## Running the Scripts
 
 *how to run the scripts, any special indications on any steps, ie what is necessary to follow our methods*
 
