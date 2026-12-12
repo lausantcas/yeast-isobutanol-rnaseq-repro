@@ -29,7 +29,7 @@ By the paper:
 By us:
 > TBD
 
-Package versions used:
+**Package versions used:**
 
 By the paper:
 > TBD
