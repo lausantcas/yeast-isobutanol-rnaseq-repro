@@ -43,7 +43,7 @@ By us:
 
 *how to run the scripts, any special indications on any steps, ie what is necessary to follow our methods*
 
-## REPORT
+## REPORT (⚠️ Remove section prior to submission)
 
 SHARED GOOGLE DOC: [Google Doc](https://docs.google.com/document/d/1iY1QWf-1SFYnNYGgdLH9CvkblF6jkeuuISCY3d2gN2E/edit?tab=t.0)
 
