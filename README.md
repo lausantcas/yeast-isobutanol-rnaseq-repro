@@ -48,7 +48,7 @@ By us:
 SHARED GOOGLE DOC: [Google Doc](https://docs.google.com/document/d/1iY1QWf-1SFYnNYGgdLH9CvkblF6jkeuuISCY3d2gN2E/edit?tab=t.0)
 
 
-## SOURCES/References
+## Sources & References
 
 PAPER: https://www.sciencedirect.com/science/article/pii/S2405471219303825?via%3Dihub#appsec2
 
