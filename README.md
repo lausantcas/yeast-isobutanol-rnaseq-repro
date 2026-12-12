@@ -21,10 +21,20 @@ yeast-isobutanol-rnaseq-repro/
 
 ## Version Control & Using Environment
 
-Software versions used:
+**Software versions used:**
+
+By the paper:
+> TBD
+
+By us:
 > TBD
 
 Package versions used:
+
+By the paper:
+> TBD
+
+By us:
 > TBD
 
 ## Running the scripts
