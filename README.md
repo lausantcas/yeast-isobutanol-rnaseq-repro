@@ -94,7 +94,7 @@ Request access to edit :)
 
 ## Sources & References
 
-[PAPER](https://www.sciencedirect.com/science/article/pii/S2405471219303825?via%3Dihub#appsec2)
+[Link to paper](https://www.sciencedirect.com/science/article/pii/S2405471219303825?via%3Dihub#appsec2)
 
 [Data source for RNA-seq generate by paper](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8175)
 
