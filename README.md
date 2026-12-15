@@ -21,6 +21,8 @@ yeast-isobutanol-rnaseq-repro/
 │   ├── README.md
 │   └── settings.json
 ├── .gitignore
+├── .Rprofile
+├── renv.lock
 ├── paper.pdf
 └── README.md
 ```
