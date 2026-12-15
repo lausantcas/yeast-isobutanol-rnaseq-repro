@@ -13,8 +13,13 @@ yeast-isobutanol-rnaseq-repro/
 │   └── example1.png
 ├── scripts/              -> Scripts used in this project to reproduce results
 │   └── example1.R
-├── env/                  -> Environment created to recreate the paper (for FAIR principles)
+├── env/                  -> Environment created to recreate the paper (for FAIR principles) (Conda env)
 │   └── README.md
+├── renv/                 -> Contains the R environment for reproducibility and README.md on how to use (R env)
+│   ├── .gitignore
+│   ├── activate.R
+│   ├── README.md
+│   └── settings.json
 ├── .gitignore
 ├── paper.pdf
 └── README.md
@@ -27,15 +32,22 @@ Instruction on how to use the environment we created to follow FAIR principles f
 **Software versions used:**
 
 By the paper:
-> TBD
-
-By us:
-> TBD
-
-**Package versions used:**
-
-By the paper:
-> TBD
+- GO Term Finder
+- TopHat (Version 2.0.9)
+> For sequence mapping RNA-seq reads to reference *S. cerevisiae* S288c genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
+- PicardTools (Version 1.105)
+> Used to sort the mapped reads and remove PCR duplicates.
+- Cufflinks (Version 2.2.1)
+> Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.
+> Reads mapping to rRNA, tRNAm and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.
+- Cuffdiff (Version 2.2.1)
+> Used to normalise datasets and calculate the fold changes and their statistical significance of two independent biological replicates.
+> To avoid infinite fold changes, a value of one was added to all FPKM values.
+> Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.
+- Microsoft Excel and Cluster3.0
+> Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.
+- R and packages Bioconductor and EnhancedVolcano
+> No version given. Used to generate the volcano plots.
 
 By us:
 > TBD
