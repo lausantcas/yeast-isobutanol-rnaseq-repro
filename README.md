@@ -48,6 +48,8 @@ By the paper:
 > Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.
 - R and packages Bioconductor and EnhancedVolcano
 > No version given. Used to generate the volcano plots.
+> Each point in volcano plot represents one gene whose position is determined by the average log2 fold change (x-axis) and -log10 p-value (y-axis) from two independent experiments.
+> Dashed lines on their original plots indicate cutoffs where |log2 fold change| > 1 and the p-value 0.05.
 
 <br>
 
