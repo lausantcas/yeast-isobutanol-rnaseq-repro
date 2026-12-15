@@ -27,9 +27,11 @@ yeast-isobutanol-rnaseq-repro/
 └── README.md
 ```
 
-## Version Control & Using Environment
+## Using the Environments
 
 Instruction on how to use the conda and R environments we created to follow FAIR principles for reproducibility can be found in the `README.md` files within the `env/` and `renv/` folders.
+
+## Version Control
 
 **Software, Packages, and Data versions used:**
 
