@@ -44,7 +44,7 @@ By the paper:
 > [source link from paper](http://ccb.jhu.edu/software/tophat/index.shtml)
 
 - PicardTools (Version 1.105)
-> Used to sort the mapped reads and remove PCR duplicates.
+> Used to sort the mapped reads and remove PCR duplicates. \newline
 > [source link from paper](http://broadinstitute.github.io/picard)
 
 - Cufflinks (Version 2.2.1)
