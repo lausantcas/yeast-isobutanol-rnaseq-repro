@@ -31,7 +31,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 **Software, Packages, and Data versions used:**
 
-By the paper:
+**By the paper:**
 - *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
 > [source link from paper](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases)
 
@@ -72,10 +72,10 @@ By the paper:
 
 <br>
 
-By us:
+**By us:**
 > TBD
 
-- R packages:
+R packages:
 - renv (1.3.1)
 
 ## Running the Scripts
