@@ -4,7 +4,7 @@ This repository uses [`renv`](https://rstudio.github.io/renv/) to lock exact CRA
 
 ### Restoring & Using the Environment
 
-1. Clone the repository and open R or RStudio with the working directory set to the repository root (`impc_mouse_database/`).
+1. Clone the repository and open R or RStudio with the working directory set to the repository root (`yeast-isobutanol-rnaseq-repro/`).
 2. Automatic activation: Opening R in this folder automatically runs `.Rprofile`, which activates the project's `renv` environment and installs `renv` if it is not already present.
 3. Install the exact package versions recorded in `renv.lock` by running the following in the R console:
    ```r
