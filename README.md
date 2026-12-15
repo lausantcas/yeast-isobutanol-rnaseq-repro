@@ -46,7 +46,7 @@ By us:
 
 ## REPORT (⚠️ Remove section prior to submission)
 
-SHARED GOOGLE DOC: [Google Doc](https://docs.google.com/document/d/1iY1QWf-1SFYnNYGgdLH9CvkblF6jkeuuISCY3d2gN2E/edit?tab=t.0)
+SHARED GOOGLE DOC: [Google Doc]([https://docs.google.com/document/d/1iY1QWf-1SFYnNYGgdLH9CvkblF6jkeuuISCY3d2gN2E/edit?tab=t.0](https://docs.google.com/document/d/1iY1QWf-1SFYnNYGgdLH9CvkblF6jkeuuISCY3d2gN2E/edit?usp=sharing))
 
 
 ## Sources & References
