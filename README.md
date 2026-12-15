@@ -37,20 +37,23 @@ By the paper:
 > Used for GO term enrichment analysis
 >
 > [source link from paper](https://www.yeastgenome.org/goTermFinder)
+
 - TopHat (Version 2.0.9)
 > For sequence mapping RNA-seq reads to reference *S. cerevisiae*.
 >
 > [source link from paper](http://ccb.jhu.edu/software/tophat/index.shtml)
+
 - PicardTools (Version 1.105)
 > Used to sort the mapped reads and remove PCR duplicates.
->
 > [source link from paper](http://broadinstitute.github.io/picard)
+
 - Cufflinks (Version 2.2.1)
 > Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.
 >
 > Reads mapping to rRNA, tRNAm and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.
 >
 > [source link from paper](https://github.com/cole-trapnell-lab/cufflinks)
+
 - Cuffdiff (Version 2.2.1)
 > Used to normalise datasets and calculate the fold changes and their statistical significance of two independent biological replicates.
 >
@@ -58,16 +61,19 @@ By the paper:
 > Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.
 >
 > [source link from paper](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff)
+
 - Microsoft Excel and Cluster3.0
 > Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.
 >
 > For analysis of data from deletion mutatnt screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
+
 - R and packages Bioconductor and EnhancedVolcano
 > No version given. Used to generate the volcano plots.
 >
 > Each point in volcano plot represents one gene whose position is determined by the average log2 fold change (x-axis) and -log10 p-value (y-axis) from two independent experiments.
 >
 > Dashed lines on their original plots indicate cutoffs where |log2 fold change| > 1 and the p-value 0.05.
+
 - Statistical significance evaluated using a two-tailed Student's *t*-test.
 > Error bars in original plots represent the SEM of three, four, or six independent experiments.
 
