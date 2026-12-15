@@ -39,16 +39,20 @@ By the paper:
 > Used to sort the mapped reads and remove PCR duplicates.
 - Cufflinks (Version 2.2.1)
 > Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.
+>
 > Reads mapping to rRNA, tRNAm and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.
 - Cuffdiff (Version 2.2.1)
 > Used to normalise datasets and calculate the fold changes and their statistical significance of two independent biological replicates.
-> To avoid infinite fold changes, a value of one was added to all FPKM values.
+>
+>  To avoid infinite fold changes, a value of one was added to all FPKM values.
 > Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.
 - Microsoft Excel and Cluster3.0
 > Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.
 - R and packages Bioconductor and EnhancedVolcano
 > No version given. Used to generate the volcano plots.
+>
 > Each point in volcano plot represents one gene whose position is determined by the average log2 fold change (x-axis) and -log10 p-value (y-axis) from two independent experiments.
+>
 > Dashed lines on their original plots indicate cutoffs where |log2 fold change| > 1 and the p-value 0.05.
 
 <br>
