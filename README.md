@@ -75,6 +75,9 @@ By the paper:
 By us:
 > TBD
 
+- R packages:
+- renv (1.3.1)
+
 ## Running the Scripts
 
 > *how to run the scripts, any special indications on any steps, ie what is necessary to be able follow our methods/run our code/achieve our results*
