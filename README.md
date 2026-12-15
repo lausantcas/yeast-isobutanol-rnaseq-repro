@@ -35,19 +35,29 @@ By the paper:
 - *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
 - GO Term Finder
 > Used for GO term enrichment analysis
+>
+> [source link from paper](https://www.yeastgenome.org/goTermFinder)
 - TopHat (Version 2.0.9)
 > For sequence mapping RNA-seq reads to reference *S. cerevisiae*.
+>
+> [source link from paper](http://ccb.jhu.edu/software/tophat/index.shtml)
 - PicardTools (Version 1.105)
 > Used to sort the mapped reads and remove PCR duplicates.
+>
+> [source link from paper](http://broadinstitute.github.io/picard)
 - Cufflinks (Version 2.2.1)
 > Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.
 >
 > Reads mapping to rRNA, tRNAm and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.
+>
+> [source link from paper](https://github.com/cole-trapnell-lab/cufflinks)
 - Cuffdiff (Version 2.2.1)
 > Used to normalise datasets and calculate the fold changes and their statistical significance of two independent biological replicates.
 >
 >  To avoid infinite fold changes, a value of one was added to all FPKM values.
 > Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.
+>
+> [source link from paper](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff)
 - Microsoft Excel and Cluster3.0
 > Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.
 >
