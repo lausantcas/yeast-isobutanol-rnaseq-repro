@@ -29,12 +29,14 @@ yeast-isobutanol-rnaseq-repro/
 
 Instruction on how to use the environment we created to follow FAIR principles for reproducibility can be found in the `README.md` within the `env/` folder.
 
-**Software versions used:**
+**Software, Packages, and Data versions used:**
 
 By the paper:
+- *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
 - GO Term Finder
+> Used for GO term enrichment analysis
 - TopHat (Version 2.0.9)
-> For sequence mapping RNA-seq reads to reference *S. cerevisiae* S288c genome sequence (version R64-1-1, *Saccharomyces* Genome Database).
+> For sequence mapping RNA-seq reads to reference *S. cerevisiae*.
 - PicardTools (Version 1.105)
 > Used to sort the mapped reads and remove PCR duplicates.
 - Cufflinks (Version 2.2.1)
@@ -48,12 +50,16 @@ By the paper:
 > Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.
 - Microsoft Excel and Cluster3.0
 > Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.
+>
+> For analysis of data from deletion mutatnt screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
 - R and packages Bioconductor and EnhancedVolcano
 > No version given. Used to generate the volcano plots.
 >
 > Each point in volcano plot represents one gene whose position is determined by the average log2 fold change (x-axis) and -log10 p-value (y-axis) from two independent experiments.
 >
 > Dashed lines on their original plots indicate cutoffs where |log2 fold change| > 1 and the p-value 0.05.
+- Statistical significance evaluated using a two-tailed Student's *t*-test.
+> Error bars in original plots represent the SEM of three, four, or six independent experiments.
 
 <br>
 
