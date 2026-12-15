@@ -33,6 +33,8 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 By the paper:
 - *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
+> [source link from paper](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases)
+
 - GO Term Finder
 > Used for GO term enrichment analysis  
 > [source link from paper](https://www.yeastgenome.org/goTermFinder)
