@@ -34,7 +34,7 @@ Instruction on how to use the environment we created to follow FAIR principles f
 By the paper:
 - GO Term Finder
 - TopHat (Version 2.0.9)
-> For sequence mapping RNA-seq reads to reference *S. cerevisiae* S288c genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
+> For sequence mapping RNA-seq reads to reference *S. cerevisiae* S288c genome sequence (version R64-1-1, *Saccharomyces* Genome Database).
 - PicardTools (Version 1.105)
 > Used to sort the mapped reads and remove PCR duplicates.
 - Cufflinks (Version 2.2.1)
