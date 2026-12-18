@@ -12,11 +12,13 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Introduction to research reproducibility methods
 
+Isobutanol and other branched-chain alcohols are promising biofuels which could even be used as gasoline substitutes. This is in particular due to superior fuel properties such as higher energy density and lower volatility, which overall have increased compatibility with the current existing fuel infrastructure.
+
+The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination.
 
 
-## Version Control
 
-**Software, Packages, and Data versions used in the paper:**
+## Software, Packages, and Data versions used in the paper:
 
 - *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)  
 [source link from paper](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases)
