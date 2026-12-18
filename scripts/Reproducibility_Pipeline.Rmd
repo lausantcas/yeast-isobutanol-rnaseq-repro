@@ -10,12 +10,20 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Introduction to research reproducibility methods
+## Introduction to paper
 
 Isobutanol and other branched-chain alcohols are promising biofuels which could even be used as gasoline substitutes. This is in particular due to superior fuel properties such as higher energy density and lower volatility, which overall have increased compatibility with the current existing fuel infrastructure.
 
-The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination.
+The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination. Additionally, *S. cerevisiae* is already present in the majority of large-scale bioethanol production processes which offers a faster and simpler transition to the production of biofuels through retrofitting these existing processes.
 
+Overall, the greatest challenge is the cellular toxicity of ethanol and branched-chain alcohols to these microbes. Previous studies have shown that ethanol increases cell membrane fluidity, which negatively impacts membrane integrity and increases ion permeability. However, previous studies have also shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
+
+Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. They achieve this through the following pipeline:
+
+1. Genome-wide screens on the *S. cerevisiae* gene deletion library 
+
+
+## Computational methods used by the paper
 
 
 ## Software, Packages, and Data versions used in the paper:
