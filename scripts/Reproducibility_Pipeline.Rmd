@@ -18,12 +18,15 @@ The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s pape
 
 Overall, the greatest challenge is the cellular toxicity of ethanol and branched-chain alcohols to these microbes. Previous studies have shown that ethanol increases cell membrane fluidity, which negatively impacts membrane integrity and increases ion permeability. However, previous studies have also shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
 
+## Computational methods used by the paper
+
 Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. They achieve this through the following pipeline:
 
-1. Genome-wide screens on the *S. cerevisiae* gene deletion library 
+1. Genome-wide screens on the *S. cerevisiae* gene deletion library to study the specific tolerance to isobutanol.  
+2. 
 
 
-## Computational methods used by the paper
+
 
 
 ## Software, Packages, and Data versions used in the paper:
