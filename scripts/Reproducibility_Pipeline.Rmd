@@ -28,7 +28,6 @@ Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to
 
 
 
-
 ## Software, Packages, and Data versions used in the paper:
 
 - *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)  
