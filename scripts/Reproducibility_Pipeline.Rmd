@@ -10,7 +10,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Introduction to paper
+## Introduction to the paper
 
 Isobutanol and other branched-chain alcohols are promising biofuels which could even be used as gasoline substitutes. This is in particular due to superior fuel properties such as higher energy density and lower volatility, which overall have increased compatibility with the current existing fuel infrastructure.
 
