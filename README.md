@@ -1,6 +1,13 @@
 # RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)
 
-> *short intro to repo & project, include aims*
+Isobutanol and other branched-chain alcohols are promising biofuels and gasoline substitutes, offering higher energy density, lower volatility, and strong compatibility with existing fuel infrastructure. 
+*Saccharomyces cerevisiae* is a natural candidate for producing these biofuels as it is easy to genetically engineer, immune to phage contamination, and already underpins most large-scale bioethanol production, which would make industrial transition far simpler.
+However, alcohol toxicity remains the major challenge, as while ethanol is known to disrupt cell membranes, ethanol tolerance cannot reliably predict how well yeast withstands isobutanol, making it essential to understand its isobutanol-specific stress response.
+
+This collaborative repository reproduces the NGS analysis by Kuroda et al.'s paper which investigated how *S. cerevisiae* tolerates isobutanol. Our project aims to:
+* Rebuild the workflow independently using clearly annotated, reproducible code.
+* Present the findings in a structured scientific write-up supported by figures.
+* Evaluate reproducibility across both technical implementation and scientific conclusions.
 
 **Contents of this respository:**
 
