@@ -9,8 +9,18 @@ This collaborative repository reproduces the NGS analysis by Kuroda et al.'s pap
 * Present the findings in a structured scientific write-up supported by figures.
 * Evaluate reproducibility across both technical implementation and scientific conclusions.
 
+---
+## Table of Contents
+- [File Tree](#file-tree)
+- [Using the Environments](#using-the-environments)
+- [Version Control](#version-control)
+- [Running the Scripts](#running-the-scripts)
+- [Reproducibility Reflection](#reproducibility-reflection)
+- [Sources & References](#sources-&-references)
+- [Author Contributions](#author-contributions)
+---
 
-## **Contents of this respository:**
+## **File Tree:**
 
 ```text
 yeast-isobutanol-rnaseq-repro/
