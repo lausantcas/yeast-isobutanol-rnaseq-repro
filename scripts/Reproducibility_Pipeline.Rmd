@@ -69,12 +69,14 @@ Dashed lines on their original plots indicate cutoffs where |log2 fold change| 1
 Error bars in original plots represent the SEM of three, four, or six independent experiments.
 
 
+## Steps taken to recreate paper computational methods
+
+```{bash}
+
+```
 
 
-
-
-
-
+## R analysis of reproduced results
 
 
 
