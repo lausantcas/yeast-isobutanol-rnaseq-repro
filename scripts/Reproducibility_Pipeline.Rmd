@@ -18,23 +18,15 @@ The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s pape
 
 Overall, the greatest challenge is the cellular toxicity of ethanol and branched-chain alcohols to these microbes. Previous studies have shown that ethanol increases cell membrane fluidity, which negatively impacts membrane integrity and increases ion permeability. However, previous studies have also shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
 
-## Methodology of the paper
+Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. From their study, they concluded that the deletion of pentose phosphate pathway genes *GND1* or *ZWF1* cause hypersensitivity to isobutanol whilst not to ethanol. On the other hand, the deletion of *GLN3* increases branched-chain alcohol tolerance. Their transcriptomic analyses showed that isobutanol induces a nitrogen starvation response through genes *GLN3* and *GCN4*, which upregulate amino acid biosynthesis and nitrogen scavenging. The deletion of *GLN3* is linked to the downregulation of *GCN4*-regulated genes
 
-Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. They achieve this through the following pipeline:
-
-1. Genome-wide screens on the *S. cerevisiae* gene deletion library to study the specific tolerance to isobutanol.  
-2. Analysis of data from the deletion mutant screens generated.  
-3. Analysis of alcohol tolerance after screening.  
-4. RNA-seq analysis.  
-5. Quantification and measurement of intracellular amino acids and NADPH/NADP+ ratios.  
-6. Construction of strains which produce isobutanol.  
-7. Fermentation for isobutanol production.  
-8. Quantitative determination of isobutanol production.  
-9. Quantification and statistical analysis.
 
 ## Steps to reproduce
 
-Here, we aim to reproduce the computational methods in the paper
+Here, we aim to reproduce the computational methods in the paper as follows:
+
+1. Reproduce the RNA-seq analysis using the raw data produced in the paper.  
+2. 
 
 
 ## Software, Packages, and Data versions used in the paper:
