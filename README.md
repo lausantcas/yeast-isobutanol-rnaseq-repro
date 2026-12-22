@@ -96,7 +96,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 **By us:**
 - R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
-- RStudio 
+- RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
 
 R packages:
 - renv (1.3.1)
