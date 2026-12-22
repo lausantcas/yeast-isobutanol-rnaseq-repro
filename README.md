@@ -95,7 +95,8 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 <br>
 
 **By us:**
-> TBD
+- R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+- RStudio 
 
 R packages:
 - renv (1.3.1)
