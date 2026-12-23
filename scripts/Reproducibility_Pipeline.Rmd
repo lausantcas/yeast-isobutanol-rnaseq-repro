@@ -11,7 +11,23 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Introduction to the project
 
-The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination. Additionally, *S. cerevisiae* is already present in the majority of large-scale bioethanol production processes which offers a faster and simpler transition to the production of biofuels through retrofitting these existing processes.
+Isobutanol and related branched-chain alcohols are strong candidates for advanced biofuels and potential gasoline substitutes. This is in particular due their superior fuel properties compared to ethanol with higher energy density and reduced volatility, making them far better suited to existing distribution and fuel infrastructure [1].
+
+The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for producing these fuels as it is easy to engineer and resists phage infection. Moreover, *S. cerevisiae* already underpins most large-scale industrial bioethanol fermentation production processes, meaning that adapting current facilities could streamline scale-up toward higher-alcohol production through retrofitting these processes [1].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Overall, the greatest challenge is the cellular toxicity of ethanol and branched-chain alcohols to these microbes. Previous studies have shown that ethanol increases cell membrane fluidity, which negatively impacts membrane integrity and increases ion permeability. However, previous studies have also shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
 
@@ -20,16 +36,25 @@ Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to
 
 
 
-Isobutanol and related branched-chain alcohols are strong candidates for advanced biofuels and potential gasoline substitutes. This is in particular due their superior fuel properties compared to ethanol with higher energy density and reduced volatility, making them far better suited to existing distribution and fuel infrastructure.
 
-The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination.
-
-The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for producing these fuels because it is straightforward to engineer, tolerates low pH, resists phage infection, and simplifies downstream separation. Moreover, because this yeast already underpins most industrial bioethanol fermentation, adapting current facilities could streamline commercial scale-up toward higher-alcohol production (Kuroda *et al.*, 2019).
 
 However, product toxicity remains a major bottleneck limiting achievable titres. Whilst *S. cerevisiae* naturally withstands ethanol concentrations up to 18% (v/v), higher alcohols are substantially more toxic. Ethanol disrupts membrane integrity by elevating fluidity and ion permeability and destabilising proton balance, whereas toxicity responses to higher alcohols are distinct and less well characterised; consequently, ethanol tolerance poorly predicts survival under isobutanol stress (Kuroda *et al.*, 2019).
 
-Kuroda *et al.* (2019) investigated these specific toxicity and tolerance mechanisms in *S. cerevisiae* using genome-wide screens of the BY4741 non-essential gene deletion collection alongside RNA-seq profiling (ArrayExpress: E-MTAB-8175). They reported that loss of pentose phosphate pathway genes—most notably *GND1* and *ZWF1*—causes hypersensitivity to C4–C6 alcohols (including isobutanol) without altering ethanol tolerance, whereas deleting *GLN3* confers tolerance specific to branched-chain alcohols and raised isobutanol titres 4.9-fold in an engineered diploid strain. Their transcriptomic analysis revealed that isobutanol triggers a *GLN3*- and *GCN4*-linked nitrogen starvation response even in nitrogen-rich media, elevating amino acid biosynthesis and nitrogen-scavenging pathways whilst coinciding with repression of glycolysis, cell wall biogenesis, and membrane lipid biosynthesis. Here, we evaluate the technical and scientific reproducibility of these transcriptomic findings by reanalysing the raw E-MTAB-8175 RNA-seq data.
+Kuroda *et al.* investigated these specific toxicity and tolerance mechanisms in *S. cerevisiae* using genome-wide screens of the BY4741 non-essential gene deletion collection alongside RNA-seq profiling (ArrayExpress: E-MTAB-8175). They reported that loss of pentose phosphate pathway genes—most notably *GND1* and *ZWF1*—causes hypersensitivity to C4–C6 alcohols (including isobutanol) without altering ethanol tolerance, whereas deleting *GLN3* confers tolerance specific to branched-chain alcohols and raised isobutanol titres 4.9-fold in an engineered diploid strain. Their transcriptomic analysis revealed that isobutanol triggers a *GLN3*- and *GCN4*-linked nitrogen starvation response even in nitrogen-rich media, elevating amino acid biosynthesis and nitrogen-scavenging pathways whilst coinciding with repression of glycolysis, cell wall biogenesis, and membrane lipid biosynthesis. Here, we evaluate the technical and scientific reproducibility of these transcriptomic findings by reanalysing the raw E-MTAB-8175 RNA-seq data.
 
+
+
+
+However, product toxicity limits achievable titres. Whilst *S. cerevisiae* tolerates up to 18% (v/v) ethanol^1^, butanol isomers are far more toxic^2^; in liquid culture, 1.5% (v/v) isobutanol reduces wild-type BY4741 growth by slightly over half^1^. Ethanol increases membrane fluidity and ion permeability, destabilising proton homeostasis, whereas higher-alcohol toxicity involves distinct mechanisms, making ethanol tolerance a poor predictor of isobutanol survival^1^. Crucially, because *S. cerevisiae* generates branched-chain alcohols during amino acid catabolism via the Ehrlich pathway^3^, these compounds act as an evolutionary cue of nitrogen scarcity^4^—a response that becomes maladaptive during fermentations engineered for isobutanol synthesis^1^.
+
+Kuroda *et al.*^1^ examined these specific mechanisms through genome-wide BY4741 gene-deletion screens and RNA-seq profiling (ArrayExpress: E-MTAB-8175). Deleting pentose phosphate pathway genes—principally *GND1* and *ZWF1*—caused hypersensitivity to C4–C6 alcohols without altering ethanol tolerance, whereas deleting *GLN3* conferred tolerance specific to branched-chain alcohols and raised isobutanol titres 4.9-fold in an engineered diploid strain. Their transcriptomic analysis showed a *GLN3*- and *GCN4*-linked nitrogen starvation response despite nitrogen-rich media, elevating amino acid biosynthesis and nitrogen scavenging whilst coinciding with repression of glycolysis, cell wall biogenesis, and membrane lipid biosynthesis. Here, we evaluate the technical and scientific reproducibility of these transcriptomic findings by reanalysing the raw E-MTAB-8175 RNA-seq data.
+
+## References
+
+1. Kuroda K, Hammer SK, Watanabe Y, Montaño López J, Fink GR, Stephanopoulos G, et al. Critical roles of the pentose phosphate pathway and GLN3 in isobutanol-specific tolerance in yeast. *Cell Syst*. 2019;9:534–547.e5. doi:10.1016/j.cels.2019.10.006.
+2. Knoshaug EP, Zhang M. Butanol tolerance in a selection of microorganisms. *Appl Biochem Biotechnol*. 2009;153:13–20.
+3. Hazelwood LA, Daran JM, van Maris AJ, Pronk JT, Dickinson JR. The Ehrlich pathway for fusel alcohol production: a century of research on *Saccharomyces cerevisiae* metabolism. *Appl Environ Microbiol*. 2008;74:2259–2266.
+4. Ashe MP, Slaven JW, De Long SK, Ibrahimo S, Sachs AB. A novel eIF2B-dependent mechanism of translational control in yeast as a response to fusel alcohols. *EMBO J*. 2001;20:6464–6474.
 
 
 
