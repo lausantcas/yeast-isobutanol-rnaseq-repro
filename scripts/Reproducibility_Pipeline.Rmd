@@ -1,6 +1,5 @@
 ---
-title: "RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (Saccharomyces
-  cerevisiae)"
+title: "RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)"
 author: "Laura Santos Casas, Afnan Amaireh, Luxjan Ketheeswaran"
 date: "`r Sys.Date()`"
 output: html_document
@@ -10,15 +9,37 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Introduction to the paper
-
-Isobutanol and other branched-chain alcohols are promising biofuels which could even be used as gasoline substitutes. This is in particular due to superior fuel properties such as higher energy density and lower volatility, which overall have increased compatibility with the current existing fuel infrastructure.
+## Introduction to the project
 
 The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination. Additionally, *S. cerevisiae* is already present in the majority of large-scale bioethanol production processes which offers a faster and simpler transition to the production of biofuels through retrofitting these existing processes.
 
 Overall, the greatest challenge is the cellular toxicity of ethanol and branched-chain alcohols to these microbes. Previous studies have shown that ethanol increases cell membrane fluidity, which negatively impacts membrane integrity and increases ion permeability. However, previous studies have also shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
 
-Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. From their study, they concluded that the deletion of pentose phosphate pathway genes *GND1* or *ZWF1* cause hypersensitivity to isobutanol whilst not to ethanol. On the other hand, the deletion of *GLN3* increases branched-chain alcohol tolerance. Their transcriptomic analyses showed that isobutanol induces a nitrogen starvation response through genes *GLN3* and *GCN4*, which upregulate amino acid biosynthesis and nitrogen scavenging. The deletion of *GLN3* is linked to the downregulation of *GCN4*-regulated genes
+Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. From their study, they concluded that the deletion of pentose phosphate pathway genes *GND1* or *ZWF1* cause hypersensitivity to isobutanol whilst not to ethanol. On the other hand, the deletion of *GLN3* increases branched-chain alcohol tolerance. Their transcriptomic analyses showed that isobutanol induces a nitrogen starvation response through genes *GLN3* and *GCN4*, which upregulate amino acid biosynthesis and nitrogen scavenging. These genes also downregulate cell wall biogenisis and membrane lipid biosynthesis, a key aspect in alcohol toxicity.
+
+
+
+
+Isobutanol and related branched-chain alcohols are strong candidates for advanced biofuels and potential gasoline substitutes. This is in particular due their superior fuel properties compared to ethanol with higher energy density and reduced volatility, making them far better suited to existing distribution and fuel infrastructure.
+
+The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for this possible branched-chain alcohol production due to its easy genetic manipulation and immunity to phage contamination.
+
+The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for producing these fuels because it is straightforward to engineer, tolerates low pH, resists phage infection, and simplifies downstream separation. Moreover, because this yeast already underpins most industrial bioethanol fermentation, adapting current facilities could streamline commercial scale-up toward higher-alcohol production (Kuroda *et al.*, 2019).
+
+However, product toxicity remains a major bottleneck limiting achievable titres. Whilst *S. cerevisiae* naturally withstands ethanol concentrations up to 18% (v/v), higher alcohols are substantially more toxic. Ethanol disrupts membrane integrity by elevating fluidity and ion permeability and destabilising proton balance, whereas toxicity responses to higher alcohols are distinct and less well characterised; consequently, ethanol tolerance poorly predicts survival under isobutanol stress (Kuroda *et al.*, 2019).
+
+Kuroda *et al.* (2019) investigated these specific toxicity and tolerance mechanisms in *S. cerevisiae* using genome-wide screens of the BY4741 non-essential gene deletion collection alongside RNA-seq profiling (ArrayExpress: E-MTAB-8175). They reported that loss of pentose phosphate pathway genes—most notably *GND1* and *ZWF1*—causes hypersensitivity to C4–C6 alcohols (including isobutanol) without altering ethanol tolerance, whereas deleting *GLN3* confers tolerance specific to branched-chain alcohols and raised isobutanol titres 4.9-fold in an engineered diploid strain. Their transcriptomic analysis revealed that isobutanol triggers a *GLN3*- and *GCN4*-linked nitrogen starvation response even in nitrogen-rich media, elevating amino acid biosynthesis and nitrogen-scavenging pathways whilst coinciding with repression of glycolysis, cell wall biogenesis, and membrane lipid biosynthesis. Here, we evaluate the technical and scientific reproducibility of these transcriptomic findings by reanalysing the raw E-MTAB-8175 RNA-seq data.
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Steps to reproduce
