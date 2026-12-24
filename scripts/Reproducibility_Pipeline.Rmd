@@ -28,18 +28,16 @@ Production, however, is limited by the toxicity to the producing cell. Part of t
 
 Additionally, previous studies have also shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols [@kuroda2019]. Whilst *S. cerevisiae* naturally withstands ethanol concentrations up to 18% (v/v), higher alcohols are substantially more toxic. Ethanol disrupts membrane integrity by elevating fluidity and ion permeability and destabilising proton balance, whereas toxicity responses to higher alcohols are distinct and less well characterised [@kuroda2019].
 
-Kuroda et al.'s paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. They reported that the deletion of pentose phosphate pathway genes *GND1* or *ZWF1* cause hypersensitivity to isobutanol whilst not to ethanol. On the other hand, the deletion of *GLN3* increases specifically tolerance to branched-chain alcohols. 
+Kuroda et al.'s [@kuroda2019] paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. They reported that the deletion of pentose phosphate pathway genes *GND1* or *ZWF1* cause hypersensitivity to isobutanol whilst not to ethanol. On the other hand, the deletion of *GLN3* increases specifically tolerance to branched-chain alcohols. To explain the screening result of *GLN3*, they performaed RNA-seq on wild-type and *gln3Δ* strains grown with or without the presence of 1.3% isobutanol. These were performed using two independent biological replicates per condition, thus the RNA-seq dataset has 8 samples in total.
 
+From their analyses, they concluded that isobutanol triggers a nitrogen starvation response through *GLN3* and *GCN4*. This response upregulates amino acid biosynthesis and nitrogen scavenging, while also repressing cell wall biogenisis and membrane lipid biosynthesis. As such they suggested that the *gln3Δ* cells avoided this response, thus increasing their isobutanol tolerance.
 
+The growth screens and pentose phosphate pathway phenotypes analyses all rest on phenotypic and supplementary processed data rather than sequencing reads, so they fall outside of the scope of this project's reproduction. Here we evaluate the technical and scientific reproducibility of these transcriptomic findings by re-analysing the raw E-MTAB-8175 RNA-seq data.
 
-
-
-Their transcriptomic analyses showed that isobutanol induces a nitrogen starvation response through genes *GLN3* and *GCN4*, which upregulate amino acid biosynthesis and nitrogen scavenging. These genes also downregulate cell wall biogenisis and membrane lipid biosynthesis, a key aspect in alcohol toxicity.
-
-Their transcriptomic analysis showed a *GLN3*- and *GCN4*-linked nitrogen starvation response despite nitrogen-rich media, elevating amino acid biosynthesis and nitrogen scavenging whilst coinciding with repression of glycolysis, cell wall biogenesis, and membrane lipid biosynthesis. Here, we evaluate the technical and scientific reproducibility of these transcriptomic findings by reanalysing the raw E-MTAB-8175 RNA-seq data.
-
-
-
+Our aims were to:  
+1. reanalyse the reads with an independently implemented pipeline following the published methods as closely as possible;  
+2. test whether we are able to reproduce the reported transcriptional response of wild-type cells to isobutanol and the differences between *gln3Δ* and wild-type in isobutanol;  
+3. assess the reproducibility of the paper and how the analysis holds up using newer software where needed to replace depricated versions.
 
 
 ## Software, Packages, and Data versions used in the paper:
@@ -89,9 +87,9 @@ Here, we aim to reproduce the computational methods in the paper as follows:
 1. Reproduce the RNA-seq analysis using the raw data produced in the paper.  
 2.  
 
-## RNA-Seq Analysis Reproduced
+## RNA-seq Analysis Reproduced
 
-```{bash, echo=FALSE, eval=FALSE}
+```{bash, eval=FALSE}
 
 ```
 
