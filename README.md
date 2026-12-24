@@ -71,7 +71,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 - Cufflinks (Version 2.2.1)
 > Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.  
-> Reads mapping to rRNA, tRNAm and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.  
+> Reads mapping to rRNA, tRNA and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.  
 > [source link from paper](https://github.com/cole-trapnell-lab/cufflinks)
 
 - Cuffdiff (Version 2.2.1)
