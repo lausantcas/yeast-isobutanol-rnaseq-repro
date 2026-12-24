@@ -1,0 +1,25 @@
+# Conda environment for the E-MTAB-8175 reproduction.
+# Create with:  conda env create -f environment.yml   (or mamba / micromamba)
+name: emtab8175
+channels: [conda-forge, bioconda]
+dependencies:
+  - fastp=1.4.0
+  - fastqc=0.13.0
+  - multiqc=1.25
+  - star=2.7.11b
+  - samtools
+  - subread            # featureCounts
+  - r-base=4.4
+  - bioconductor-deseq2
+  - bioconductor-apeglm
+  - bioconductor-enhancedvolcano
+  - r-pheatmap
+  - r-ggplot2
+  - r-ggrepel
+  - r-data.table
+  - python>=3.10
+  - scipy
+  - matplotlib
+  - pip
+  - pip:
+      - goatools
