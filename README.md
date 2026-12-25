@@ -4,7 +4,9 @@ Isobutanol and other branched-chain alcohols are promising biofuels and gasoline
 *Saccharomyces cerevisiae* is an attractive candidate for producing these biofuels as it is easy to genetically engineer, immune to phage contamination, and already present in most large-scale bioethanol production processes, which would make industrial transition faster and simpler.
 However, alcohol toxicity remains the major challenge, as while ethanol is known to disrupt cell membranes, ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
 
-This collaborative repository reproduces the NGS analysis by Kuroda et al.'s paper which investigated how *S. cerevisiae* tolerates isobutanol. Our project aims to:
+This collaborative repository reproduces the NGS analysis by Kuroda et al.'s paper which investigated how *S. cerevisiae* tolerates isobutanol. 
+
+Our project aims to:
 * Rebuild the workflow independently using clearly annotated, reproducible code.
 * Present the findings in a structured scientific write-up supported by figures.
 * Evaluate reproducibility across both technical implementation and scientific conclusions.
