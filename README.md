@@ -41,7 +41,7 @@ yeast-isobutanol-rnaseq-repro/
 │   │   ├── qc.yml
 │   │   ├── rseqc.yml
 │   │   ├── samtools.yml
-│   │   └──  tophat.yml
+│   │   └── tophat.yml
 │   └── README.md
 ├── renv/                       -> Contains the R environment for reproducibility and README.md on how to use (R env)
 │   ├── .gitignore
