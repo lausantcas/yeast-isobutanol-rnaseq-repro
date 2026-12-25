@@ -97,7 +97,7 @@ Error bars in original plots represent the SEM of three, four, or six independen
 
 
 
-To be able to reproduce our environment, we create `.YML` files of our packages and versions for reproducibility. To be able to generate these, we ran the following command:
+To be able to reproduce our environment, we created `.YML` files of our packages and versions for reproducibility. To be able to generate these, we ran the following command:
 
 ```{bash, eval=FALSE}
 conda env export -p /scratch/grp/msc_appbio/cloud_group_6/env/<env_name> --from-history | grep -v "^prefix: " > /scratch/grp/msc_appbio/cloud_group_6/envs/<env_name>.yml
