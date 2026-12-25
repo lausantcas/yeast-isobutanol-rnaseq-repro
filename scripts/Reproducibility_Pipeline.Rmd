@@ -69,8 +69,8 @@ Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene 
 [source link from paper](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff)
 
 - Microsoft Excel and Cluster3.0  
-Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.  
-For analysis of data from deletion mutatnt screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
+Heatmaps from hierarchically clustered Z-scores by Cluster3.0 generated then by Excel.  
+For analysis of data from deletion mutant screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
 
 - R and packages Bioconductor and EnhancedVolcano  
 No version given. Used to generate the volcano plots.  
