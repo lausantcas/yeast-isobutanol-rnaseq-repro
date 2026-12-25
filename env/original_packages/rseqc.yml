@@ -1,0 +1,9 @@
+name: /scratch/grp/msc_appbio/cloud_group_6/env/rseqc
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - ucsc-genepredtobed
+  - rseqc
+  - ucsc-gtftogenepred
