@@ -34,6 +34,14 @@ yeast-isobutanol-rnaseq-repro/
 ├── scripts/                    -> Scripts used in this project to reproduce results
 │   └── Reproducibility_Pipeline.Rmd
 ├── env/                        -> Environment created to recreate the paper (for FAIR principles) (Conda env)
+│   ├── original_packages/
+│   │   ├── cufflinks.yml
+│   │   ├── pass2.yml
+│   │   ├── picard.yml
+│   │   ├── qc.yml
+│   │   ├── rseqc.yml
+│   │   ├── samtools.yml
+│   │   └──  tophat.yml
 │   └── README.md
 ├── renv/                       -> Contains the R environment for reproducibility and README.md on how to use (R env)
 │   ├── .gitignore
