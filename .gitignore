@@ -5,3 +5,4 @@
 *.Rproj
 report/
 scripts/bash/
+data/raw_data/
