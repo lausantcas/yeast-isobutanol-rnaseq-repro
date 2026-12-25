@@ -80,13 +80,6 @@ Dashed lines on their original plots indicate cutoffs where |log2 fold change| 1
 - Statistical significance evaluated using a two-tailed Student's *t*-test.  
 Error bars in original plots represent the SEM of three, four, or six independent experiments.
 
-## Our pipeline
-
-Here, we aim to reproduce the computational methods in the paper as follows:
-
-1. Reproduce the RNA-seq analysis using the raw data produced in the paper.  
-2.  
-
 ## RNA-seq Analysis Reproduced
 
 ```{bash, eval=FALSE}
