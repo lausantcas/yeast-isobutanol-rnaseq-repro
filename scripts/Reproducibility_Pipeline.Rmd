@@ -99,13 +99,13 @@ Error bars in original plots represent the SEM of three, four, or six independen
 
 To be able to reproduce our environment, we create `.YML` files of our packages and versions for reproducibility. To be able to generate these, we ran the following command:
 
-```{bash}
+```{bash, eval=FALSE}
 conda env export -p /scratch/grp/msc_appbio/cloud_group_6/env/<env_name> --from-history | grep -v "^prefix: " > /scratch/grp/msc_appbio/cloud_group_6/envs/<env_name>.yml
 ```
 
 Each `.YML` file can be found in the `env/` folder in our Git repository. From these, it is then possible to reproduce the environment using the following command for each package env:
 
-```{bash}
+```{bash, eval=FALSE}
 conda env create -p ./env/<env_name> -f envs/<env_name>.yml
 ```
 
