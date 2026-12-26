@@ -49,7 +49,8 @@ yeast-isobutanol-rnaseq-repro/
 │   │   ├── rseqc.yml
 │   │   ├── samtools.yml
 │   │   └── tophat.yml
-│   └── modern_environment.yml
+│   ├── modern_environment.yml
+│   └── README.md
 ├── figures/
 │   └── modern_pipeline/                                      -> figures 1-12 from modern pipeline
 ├── renv/                                                     -> Contains the R environment and README.md on how to use (R env)
