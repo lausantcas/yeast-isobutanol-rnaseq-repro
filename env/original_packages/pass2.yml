@@ -1,9 +1,0 @@
-name: /scratch/grp/msc_appbio/cloud_group_6/env/pass2
-channels:
-  - conda-forge
-  - bioconda
-  - defaults
-dependencies:
-  - star
-  - subread
-  - samtools

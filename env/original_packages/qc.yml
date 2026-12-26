@@ -1,8 +1,0 @@
-name: /scratch/grp/msc_appbio/cloud_group_6/env/qc
-channels:
-  - conda-forge
-  - bioconda
-  - defaults
-dependencies:
-  - fastqc
-  - multiqc
