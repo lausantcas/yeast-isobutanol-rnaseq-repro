@@ -1,0 +1,7 @@
+name: /scratch/grp/msc_appbio/cloud_group_6/env/tophat
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - tophat=2.0.13

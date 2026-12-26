@@ -1,0 +1,225 @@
++ module load anaconda3/2025.12-2       # make Conda available
++ eval "$(conda shell.bash hook)"       # let conda activate work in this shell
+Conda 25.11.1 is loaded. Activate an environment with: conda activate <name>
+wt_0_rep1 already done, skipping
+wt_0_rep2 already done, skipping
+Aligning wt_iBuOH_rep1
+
+[2026-12-20 20:21:49] Beginning TopHat run (v2.0.13)
+-----------------------------------------------
+[2026-12-20 20:21:49] Checking for Bowtie
+		  Bowtie version:	 2.2.5.0
+[2026-12-20 20:21:51] Checking for Bowtie index files (genome)..
+[2026-12-20 20:21:51] Checking for reference FASTA file
+[2026-12-20 20:21:51] Generating SAM header for data/reference/bowtie2_index/yeast_genome
+[2026-12-20 20:21:51] Reading known junctions from GTF file
+[2026-12-20 20:21:52] Preparing reads
+	 left reads: min. length=35, max. length=76, 1702442 kept reads (6836 discarded)
+	right reads: min. length=35, max. length=76, 1701766 kept reads (7512 discarded)
+[2026-12-20 20:22:15] Building transcriptome data files members/afnan/aligned/wt_iBuOH_rep1/tmp/yeast_genes
+[2026-12-20 20:22:15] Building Bowtie index from yeast_genes.fa
+[2026-12-20 20:22:20] Mapping left_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:23:00] Mapping right_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:23:42] Resuming TopHat pipeline with unmapped reads
+[2026-12-20 20:23:42] Mapping left_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:23:44] Mapping left_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:23:44] Mapping left_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:23:44] Mapping left_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:23:45] Mapping right_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:23:47] Mapping right_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:23:48] Mapping right_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:23:49] Mapping right_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:23:49] Searching for junctions via segment mapping
+[2026-12-20 20:23:58] Retrieving sequences for splices
+[2026-12-20 20:23:58] Indexing splices
+Building a SMALL index
+[2026-12-20 20:23:58] Mapping left_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:23:59] Mapping left_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:23:59] Mapping left_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:23:59] Joining segment hits
+[2026-12-20 20:23:59] Mapping right_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:24:00] Mapping right_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:24:00] Mapping right_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:24:01] Joining segment hits
+[2026-12-20 20:24:01] Reporting output tracks
+-----------------------------------------------
+[2026-12-20 20:27:42] A summary of the alignment counts can be found in members/afnan/aligned/wt_iBuOH_rep1/align_summary.txt
+[2026-12-20 20:27:42] Run complete: 00:05:52 elapsed
+wt_iBuOH_rep2 already done, skipping
+Aligning gln3_0_rep1
+
+[2026-12-20 20:27:42] Beginning TopHat run (v2.0.13)
+-----------------------------------------------
+[2026-12-20 20:27:42] Checking for Bowtie
+		  Bowtie version:	 2.2.5.0
+[2026-12-20 20:27:42] Checking for Bowtie index files (genome)..
+[2026-12-20 20:27:42] Checking for reference FASTA file
+[2026-12-20 20:27:42] Generating SAM header for data/reference/bowtie2_index/yeast_genome
+[2026-12-20 20:27:42] Reading known junctions from GTF file
+[2026-12-20 20:27:43] Preparing reads
+	 left reads: min. length=35, max. length=76, 3105666 kept reads (7508 discarded)
+	right reads: min. length=35, max. length=76, 3104693 kept reads (8481 discarded)
+[2026-12-20 20:28:25] Building transcriptome data files members/afnan/aligned/gln3_0_rep1/tmp/yeast_genes
+[2026-12-20 20:28:25] Building Bowtie index from yeast_genes.fa
+[2026-12-20 20:28:30] Mapping left_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:29:43] Mapping right_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:30:58] Resuming TopHat pipeline with unmapped reads
+[2026-12-20 20:30:58] Mapping left_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:31:02] Mapping left_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:31:03] Mapping left_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:31:03] Mapping left_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:31:04] Mapping right_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:31:10] Mapping right_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:31:11] Mapping right_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:31:12] Mapping right_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:31:13] Searching for junctions via segment mapping
+[2026-12-20 20:31:25] Retrieving sequences for splices
+[2026-12-20 20:31:26] Indexing splices
+Building a SMALL index
+[2026-12-20 20:31:26] Mapping left_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:31:26] Mapping left_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:31:27] Mapping left_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:31:27] Joining segment hits
+[2026-12-20 20:31:28] Mapping right_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:31:29] Mapping right_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:31:30] Mapping right_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:31:30] Joining segment hits
+[2026-12-20 20:31:32] Reporting output tracks
+-----------------------------------------------
+[2026-12-20 20:37:54] A summary of the alignment counts can be found in members/afnan/aligned/gln3_0_rep1/align_summary.txt
+[2026-12-20 20:37:54] Run complete: 00:10:11 elapsed
+Aligning gln3_0_rep2
+
+[2026-12-20 20:37:54] Beginning TopHat run (v2.0.13)
+-----------------------------------------------
+[2026-12-20 20:37:54] Checking for Bowtie
+		  Bowtie version:	 2.2.5.0
+[2026-12-20 20:37:54] Checking for Bowtie index files (genome)..
+[2026-12-20 20:37:54] Checking for reference FASTA file
+[2026-12-20 20:37:54] Generating SAM header for data/reference/bowtie2_index/yeast_genome
+[2026-12-20 20:37:54] Reading known junctions from GTF file
+[2026-12-20 20:37:54] Preparing reads
+	 left reads: min. length=35, max. length=76, 2130146 kept reads (3916 discarded)
+	right reads: min. length=35, max. length=76, 2129574 kept reads (4488 discarded)
+[2026-12-20 20:38:23] Building transcriptome data files members/afnan/aligned/gln3_0_rep2/tmp/yeast_genes
+[2026-12-20 20:38:24] Building Bowtie index from yeast_genes.fa
+[2026-12-20 20:38:28] Mapping left_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:39:19] Mapping right_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:40:12] Resuming TopHat pipeline with unmapped reads
+[2026-12-20 20:40:12] Mapping left_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:40:14] Mapping left_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:40:14] Mapping left_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:40:15] Mapping left_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:40:15] Mapping right_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:40:18] Mapping right_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:40:19] Mapping right_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:40:19] Mapping right_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:40:20] Searching for junctions via segment mapping
+[2026-12-20 20:40:30] Retrieving sequences for splices
+[2026-12-20 20:40:30] Indexing splices
+Building a SMALL index
+[2026-12-20 20:40:30] Mapping left_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:40:31] Mapping left_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:40:31] Mapping left_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:40:31] Joining segment hits
+[2026-12-20 20:40:31] Mapping right_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:40:32] Mapping right_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:40:32] Mapping right_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:40:33] Joining segment hits
+[2026-12-20 20:40:33] Reporting output tracks
+-----------------------------------------------
+[2026-12-20 20:45:01] A summary of the alignment counts can be found in members/afnan/aligned/gln3_0_rep2/align_summary.txt
+[2026-12-20 20:45:01] Run complete: 00:07:06 elapsed
+Aligning gln3_iBuOH_rep1
+
+[2026-12-20 20:45:01] Beginning TopHat run (v2.0.13)
+-----------------------------------------------
+[2026-12-20 20:45:01] Checking for Bowtie
+		  Bowtie version:	 2.2.5.0
+[2026-12-20 20:45:01] Checking for Bowtie index files (genome)..
+[2026-12-20 20:45:01] Checking for reference FASTA file
+[2026-12-20 20:45:01] Generating SAM header for data/reference/bowtie2_index/yeast_genome
+[2026-12-20 20:45:01] Reading known junctions from GTF file
+[2026-12-20 20:45:01] Preparing reads
+	 left reads: min. length=35, max. length=76, 1312525 kept reads (14138 discarded)
+	right reads: min. length=35, max. length=76, 1311732 kept reads (14931 discarded)
+[2026-12-20 20:45:18] Building transcriptome data files members/afnan/aligned/gln3_iBuOH_rep1/tmp/yeast_genes
+[2026-12-20 20:45:18] Building Bowtie index from yeast_genes.fa
+[2026-12-20 20:45:23] Mapping left_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:45:54] Mapping right_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:46:27] Resuming TopHat pipeline with unmapped reads
+[2026-12-20 20:46:27] Mapping left_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:46:28] Mapping left_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:46:28] Mapping left_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:46:28] Mapping left_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:46:28] Mapping right_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:46:30] Mapping right_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:46:30] Mapping right_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:46:31] Mapping right_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:46:31] Searching for junctions via segment mapping
+[2026-12-20 20:46:38] Retrieving sequences for splices
+[2026-12-20 20:46:38] Indexing splices
+Building a SMALL index
+[2026-12-20 20:46:38] Mapping left_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:46:39] Mapping left_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:46:39] Mapping left_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:46:39] Joining segment hits
+[2026-12-20 20:46:39] Mapping right_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:46:40] Mapping right_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:46:40] Mapping right_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:46:40] Joining segment hits
+[2026-12-20 20:46:41] Reporting output tracks
+-----------------------------------------------
+[2026-12-20 20:49:26] A summary of the alignment counts can be found in members/afnan/aligned/gln3_iBuOH_rep1/align_summary.txt
+[2026-12-20 20:49:26] Run complete: 00:04:24 elapsed
+Aligning gln3_iBuOH_rep2
+
+[2026-12-20 20:49:26] Beginning TopHat run (v2.0.13)
+-----------------------------------------------
+[2026-12-20 20:49:26] Checking for Bowtie
+		  Bowtie version:	 2.2.5.0
+[2026-12-20 20:49:26] Checking for Bowtie index files (genome)..
+[2026-12-20 20:49:26] Checking for reference FASTA file
+[2026-12-20 20:49:26] Generating SAM header for data/reference/bowtie2_index/yeast_genome
+[2026-12-20 20:49:26] Reading known junctions from GTF file
+[2026-12-20 20:49:26] Preparing reads
+	 left reads: min. length=35, max. length=76, 3707382 kept reads (11897 discarded)
+	right reads: min. length=35, max. length=76, 3706330 kept reads (12949 discarded)
+[2026-12-20 20:50:17] Building transcriptome data files members/afnan/aligned/gln3_iBuOH_rep2/tmp/yeast_genes
+[2026-12-20 20:50:17] Building Bowtie index from yeast_genes.fa
+[2026-12-20 20:50:22] Mapping left_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:51:50] Mapping right_kept_reads to transcriptome yeast_genes with Bowtie2 
+[2026-12-20 20:53:22] Resuming TopHat pipeline with unmapped reads
+[2026-12-20 20:53:22] Mapping left_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:53:26] Mapping left_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:53:26] Mapping left_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:53:27] Mapping left_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:53:27] Mapping right_kept_reads.m2g_um to genome yeast_genome with Bowtie2 
+[2026-12-20 20:53:32] Mapping right_kept_reads.m2g_um_seg1 to genome yeast_genome with Bowtie2 (1/3)
+[2026-12-20 20:53:33] Mapping right_kept_reads.m2g_um_seg2 to genome yeast_genome with Bowtie2 (2/3)
+[2026-12-20 20:53:34] Mapping right_kept_reads.m2g_um_seg3 to genome yeast_genome with Bowtie2 (3/3)
+[2026-12-20 20:53:36] Searching for junctions via segment mapping
+[2026-12-20 20:53:49] Retrieving sequences for splices
+[2026-12-20 20:53:49] Indexing splices
+Building a SMALL index
+[2026-12-20 20:53:50] Mapping left_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:53:51] Mapping left_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:53:51] Mapping left_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:53:52] Joining segment hits
+[2026-12-20 20:53:53] Mapping right_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2026-12-20 20:53:54] Mapping right_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2026-12-20 20:53:55] Mapping right_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2026-12-20 20:53:57] Joining segment hits
+[2026-12-20 20:53:58] Reporting output tracks
+-----------------------------------------------
+[2026-12-20 21:00:59] A summary of the alignment counts can be found in members/afnan/aligned/gln3_iBuOH_rep2/align_summary.txt
+[2026-12-20 21:00:59] Run complete: 00:11:33 elapsed
+All done
+members/afnan/aligned/gln3_0_rep1/align_summary.txt:95.5% overall read mapping rate.
+members/afnan/aligned/gln3_0_rep2/align_summary.txt:96.0% overall read mapping rate.
+members/afnan/aligned/gln3_iBuOH_rep1/align_summary.txt:95.5% overall read mapping rate.
+members/afnan/aligned/gln3_iBuOH_rep2/align_summary.txt:96.1% overall read mapping rate.
+members/afnan/aligned/wt_0_rep1/align_summary.txt:93.4% overall read mapping rate.
+members/afnan/aligned/wt_0_rep2/align_summary.txt:96.0% overall read mapping rate.
+members/afnan/aligned/wt_iBuOH_rep1/align_summary.txt:95.5% overall read mapping rate.
+members/afnan/aligned/wt_iBuOH_rep2/align_summary.txt:94.6% overall read mapping rate.

@@ -1,0 +1,364 @@
++ module load anaconda3/2025.12-2       # make Conda available
++ eval "$(conda shell.bash hook)"       # let conda activate work in this shell
+Conda 25.11.1 is loaded. Activate an environment with: conda activate <name>
+wt_0_rep1 already done, skipping
+Removing duplicates: wt_0_rep2
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:39:55 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/wt_0_rep2/accepted_hits.bam] OUTPUT=members/afnan/dedup/wt_0_rep2.dedup.bam METRICS_FILE=members/afnan/dedup/wt_0_rep2.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:39:55 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:39:55	MarkDuplicates	Start of doWork freeMemory: 7541776; totalMemory: 10485760; maxMemory: 4294967296
+INFO	2026-12-21 01:39:55	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:39:55	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:39:55	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450099.621104'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:39:58	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: XII:202,375
+INFO	2026-12-21 01:39:58	MarkDuplicates	Tracking 16898 as yet unmatched pairs. 10220 records in RAM.
+INFO	2026-12-21 01:39:59	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:453,207
+INFO	2026-12-21 01:39:59	MarkDuplicates	Tracking 108724 as yet unmatched pairs. 101650 records in RAM.
+INFO	2026-12-21 01:40:00	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:454,270
+INFO	2026-12-21 01:40:00	MarkDuplicates	Tracking 210372 as yet unmatched pairs. 202964 records in RAM.
+INFO	2026-12-21 01:40:01	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:456,047
+INFO	2026-12-21 01:40:01	MarkDuplicates	Tracking 320057 as yet unmatched pairs. 312062 records in RAM.
+INFO	2026-12-21 01:40:02	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:07s.  Time for last 1,000,000:    1s.  Last read position: XII:456,748
+INFO	2026-12-21 01:40:02	MarkDuplicates	Tracking 412495 as yet unmatched pairs. 404142 records in RAM.
+INFO	2026-12-21 01:40:04	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:08s.  Time for last 1,000,000:    1s.  Last read position: XII:457,435
+INFO	2026-12-21 01:40:04	MarkDuplicates	Tracking 511591 as yet unmatched pairs. 502934 records in RAM.
+INFO	2026-12-21 01:40:05	MarkDuplicates	Read     7,000,000 records.  Elapsed time: 00:00:09s.  Time for last 1,000,000:    1s.  Last read position: XII:461,923
+INFO	2026-12-21 01:40:05	MarkDuplicates	Tracking 465850 as yet unmatched pairs. 456832 records in RAM.
+INFO	2026-12-21 01:40:06	MarkDuplicates	Read     8,000,000 records.  Elapsed time: 00:00:10s.  Time for last 1,000,000:    1s.  Last read position: XII:463,100
+INFO	2026-12-21 01:40:06	MarkDuplicates	Tracking 376160 as yet unmatched pairs. 366810 records in RAM.
+INFO	2026-12-21 01:40:07	MarkDuplicates	Read     9,000,000 records.  Elapsed time: 00:00:11s.  Time for last 1,000,000:    1s.  Last read position: XII:464,599
+INFO	2026-12-21 01:40:07	MarkDuplicates	Tracking 282305 as yet unmatched pairs. 272530 records in RAM.
+INFO	2026-12-21 01:40:08	MarkDuplicates	Read    10,000,000 records.  Elapsed time: 00:00:12s.  Time for last 1,000,000:    1s.  Last read position: XII:465,715
+INFO	2026-12-21 01:40:08	MarkDuplicates	Tracking 167639 as yet unmatched pairs. 157355 records in RAM.
+INFO	2026-12-21 01:40:09	MarkDuplicates	Read    11,000,000 records.  Elapsed time: 00:00:13s.  Time for last 1,000,000:    1s.  Last read position: XII:466,448
+INFO	2026-12-21 01:40:09	MarkDuplicates	Tracking 92742 as yet unmatched pairs. 82139 records in RAM.
+INFO	2026-12-21 01:40:10	MarkDuplicates	Read    12,000,000 records.  Elapsed time: 00:00:15s.  Time for last 1,000,000:    1s.  Last read position: XV:930,953
+INFO	2026-12-21 01:40:10	MarkDuplicates	Tracking 6061 as yet unmatched pairs. 306 records in RAM.
+INFO	2026-12-21 01:40:11	MarkDuplicates	Read 12136935 records. 0 pairs never matched.
+INFO	2026-12-21 01:40:11	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2711854640; totalMemory: 3248488448; maxMemory: 4294967296
+INFO	2026-12-21 01:40:11	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:40:11	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:40:12	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:40:13	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:40:13	MarkDuplicates	After generateDuplicateIndexes freeMemory: 2167930056; totalMemory: 3248488448; maxMemory: 4294967296
+INFO	2026-12-21 01:40:13	MarkDuplicates	Marking 2309523 records as duplicates.
+INFO	2026-12-21 01:40:13	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:41:01	MarkDuplicates	Before output close freeMemory: 3232914184; totalMemory: 3238002688; maxMemory: 4294967296
+INFO	2026-12-21 01:41:01	MarkDuplicates	After output close freeMemory: 3232913400; totalMemory: 3238002688; maxMemory: 4294967296
+[Mon Dec 21 01:41:01 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 1.09 minutes.
+Runtime.totalMemory()=3238002688
+Removing duplicates: wt_iBuOH_rep1
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:41:01 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/wt_iBuOH_rep1/accepted_hits.bam] OUTPUT=members/afnan/dedup/wt_iBuOH_rep1.dedup.bam METRICS_FILE=members/afnan/dedup/wt_iBuOH_rep1.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:41:01 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:41:01	MarkDuplicates	Start of doWork freeMemory: 28257728; totalMemory: 31457280; maxMemory: 4294967296
+INFO	2026-12-21 01:41:01	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:41:01	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:41:01	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450100.334814'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:41:03	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: XII:453,019
+INFO	2026-12-21 01:41:03	MarkDuplicates	Tracking 52878 as yet unmatched pairs. 50867 records in RAM.
+INFO	2026-12-21 01:41:04	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:454,077
+INFO	2026-12-21 01:41:04	MarkDuplicates	Tracking 163373 as yet unmatched pairs. 161279 records in RAM.
+INFO	2026-12-21 01:41:05	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:456,164
+INFO	2026-12-21 01:41:05	MarkDuplicates	Tracking 244262 as yet unmatched pairs. 242051 records in RAM.
+INFO	2026-12-21 01:41:06	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:457,064
+INFO	2026-12-21 01:41:06	MarkDuplicates	Tracking 315494 as yet unmatched pairs. 313188 records in RAM.
+INFO	2026-12-21 01:41:08	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:06s.  Time for last 1,000,000:    1s.  Last read position: XII:461,210
+INFO	2026-12-21 01:41:08	MarkDuplicates	Tracking 382115 as yet unmatched pairs. 379715 records in RAM.
+INFO	2026-12-21 01:41:09	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:07s.  Time for last 1,000,000:    1s.  Last read position: XII:462,831
+INFO	2026-12-21 01:41:09	MarkDuplicates	Tracking 298899 as yet unmatched pairs. 296409 records in RAM.
+INFO	2026-12-21 01:41:10	MarkDuplicates	Read     7,000,000 records.  Elapsed time: 00:00:08s.  Time for last 1,000,000:    1s.  Last read position: XII:464,098
+INFO	2026-12-21 01:41:10	MarkDuplicates	Tracking 213779 as yet unmatched pairs. 211176 records in RAM.
+INFO	2026-12-21 01:41:11	MarkDuplicates	Read     8,000,000 records.  Elapsed time: 00:00:09s.  Time for last 1,000,000:    1s.  Last read position: XII:465,950
+INFO	2026-12-21 01:41:11	MarkDuplicates	Tracking 135597 as yet unmatched pairs. 132842 records in RAM.
+INFO	2026-12-21 01:41:12	MarkDuplicates	Read     9,000,000 records.  Elapsed time: 00:00:11s.  Time for last 1,000,000:    1s.  Last read position: XII:466,775
+INFO	2026-12-21 01:41:12	MarkDuplicates	Tracking 31446 as yet unmatched pairs. 28582 records in RAM.
+INFO	2026-12-21 01:41:13	MarkDuplicates	Read 9372579 records. 0 pairs never matched.
+INFO	2026-12-21 01:41:13	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2871217792; totalMemory: 3282042880; maxMemory: 4294967296
+INFO	2026-12-21 01:41:13	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:41:13	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:41:14	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:41:14	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:41:14	MarkDuplicates	After generateDuplicateIndexes freeMemory: 2201484232; totalMemory: 3282042880; maxMemory: 4294967296
+INFO	2026-12-21 01:41:14	MarkDuplicates	Marking 2060773 records as duplicates.
+INFO	2026-12-21 01:41:14	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:41:49	MarkDuplicates	Before output close freeMemory: 3266468288; totalMemory: 3271557120; maxMemory: 4294967296
+INFO	2026-12-21 01:41:49	MarkDuplicates	After output close freeMemory: 3266467504; totalMemory: 3271557120; maxMemory: 4294967296
+[Mon Dec 21 01:41:49 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 0.80 minutes.
+Runtime.totalMemory()=3271557120
+Removing duplicates: wt_iBuOH_rep2
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:41:49 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/wt_iBuOH_rep2/accepted_hits.bam] OUTPUT=members/afnan/dedup/wt_iBuOH_rep2.dedup.bam METRICS_FILE=members/afnan/dedup/wt_iBuOH_rep2.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:41:49 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:41:49	MarkDuplicates	Start of doWork freeMemory: 28257848; totalMemory: 31457280; maxMemory: 4294967296
+INFO	2026-12-21 01:41:49	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:41:49	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:41:49	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450101.776192'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:41:51	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: XII:453,059
+INFO	2026-12-21 01:41:51	MarkDuplicates	Tracking 56936 as yet unmatched pairs. 54252 records in RAM.
+INFO	2026-12-21 01:41:52	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:454,759
+INFO	2026-12-21 01:41:52	MarkDuplicates	Tracking 148643 as yet unmatched pairs. 145710 records in RAM.
+INFO	2026-12-21 01:41:54	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:456,633
+INFO	2026-12-21 01:41:54	MarkDuplicates	Tracking 266021 as yet unmatched pairs. 262792 records in RAM.
+INFO	2026-12-21 01:41:55	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:460,991
+INFO	2026-12-21 01:41:55	MarkDuplicates	Tracking 310024 as yet unmatched pairs. 306522 records in RAM.
+INFO	2026-12-21 01:41:56	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:06s.  Time for last 1,000,000:    1s.  Last read position: XII:462,846
+INFO	2026-12-21 01:41:56	MarkDuplicates	Tracking 251236 as yet unmatched pairs. 247433 records in RAM.
+INFO	2026-12-21 01:41:57	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:07s.  Time for last 1,000,000:    1s.  Last read position: XII:464,660
+INFO	2026-12-21 01:41:57	MarkDuplicates	Tracking 123826 as yet unmatched pairs. 119708 records in RAM.
+INFO	2026-12-21 01:41:58	MarkDuplicates	Read     7,000,000 records.  Elapsed time: 00:00:08s.  Time for last 1,000,000:    1s.  Last read position: XII:466,357
+INFO	2026-12-21 01:41:58	MarkDuplicates	Tracking 60516 as yet unmatched pairs. 56131 records in RAM.
+INFO	2026-12-21 01:41:59	MarkDuplicates	Read 7871638 records. 0 pairs never matched.
+INFO	2026-12-21 01:41:59	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2895094080; totalMemory: 3284140032; maxMemory: 4294967296
+INFO	2026-12-21 01:41:59	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:41:59	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:42:00	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:42:01	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:42:01	MarkDuplicates	After generateDuplicateIndexes freeMemory: 2203582488; totalMemory: 3284140032; maxMemory: 4294967296
+INFO	2026-12-21 01:42:01	MarkDuplicates	Marking 1661820 records as duplicates.
+INFO	2026-12-21 01:42:01	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:42:31	MarkDuplicates	Before output close freeMemory: 3279052304; totalMemory: 3284140032; maxMemory: 4294967296
+INFO	2026-12-21 01:42:31	MarkDuplicates	After output close freeMemory: 3279051520; totalMemory: 3284140032; maxMemory: 4294967296
+[Mon Dec 21 01:42:31 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 0.70 minutes.
+Runtime.totalMemory()=3284140032
+Removing duplicates: gln3_0_rep1
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:42:31 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/gln3_0_rep1/accepted_hits.bam] OUTPUT=members/afnan/dedup/gln3_0_rep1.dedup.bam METRICS_FILE=members/afnan/dedup/gln3_0_rep1.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:42:31 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:42:31	MarkDuplicates	Start of doWork freeMemory: 28256616; totalMemory: 31457280; maxMemory: 4294967296
+INFO	2026-12-21 01:42:31	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:42:31	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:42:32	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450094.2076832'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:42:34	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: XII:451,890
+INFO	2026-12-21 01:42:34	MarkDuplicates	Tracking 43534 as yet unmatched pairs. 37967 records in RAM.
+INFO	2026-12-21 01:42:35	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:452,946
+INFO	2026-12-21 01:42:35	MarkDuplicates	Tracking 122958 as yet unmatched pairs. 117246 records in RAM.
+INFO	2026-12-21 01:42:36	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:453,696
+INFO	2026-12-21 01:42:36	MarkDuplicates	Tracking 256009 as yet unmatched pairs. 250159 records in RAM.
+INFO	2026-12-21 01:42:37	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:454,346
+INFO	2026-12-21 01:42:37	MarkDuplicates	Tracking 333736 as yet unmatched pairs. 327752 records in RAM.
+INFO	2026-12-21 01:42:38	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:06s.  Time for last 1,000,000:    1s.  Last read position: XII:455,420
+INFO	2026-12-21 01:42:38	MarkDuplicates	Tracking 404882 as yet unmatched pairs. 398721 records in RAM.
+INFO	2026-12-21 01:42:40	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:07s.  Time for last 1,000,000:    1s.  Last read position: XII:456,451
+INFO	2026-12-21 01:42:40	MarkDuplicates	Tracking 522958 as yet unmatched pairs. 516611 records in RAM.
+INFO	2026-12-21 01:42:41	MarkDuplicates	Read     7,000,000 records.  Elapsed time: 00:00:09s.  Time for last 1,000,000:    1s.  Last read position: XII:456,862
+INFO	2026-12-21 01:42:41	MarkDuplicates	Tracking 633888 as yet unmatched pairs. 627370 records in RAM.
+INFO	2026-12-21 01:42:42	MarkDuplicates	Read     8,000,000 records.  Elapsed time: 00:00:10s.  Time for last 1,000,000:    1s.  Last read position: XII:457,303
+INFO	2026-12-21 01:42:42	MarkDuplicates	Tracking 711533 as yet unmatched pairs. 704874 records in RAM.
+INFO	2026-12-21 01:42:43	MarkDuplicates	Read     9,000,000 records.  Elapsed time: 00:00:11s.  Time for last 1,000,000:    1s.  Last read position: XII:461,010
+INFO	2026-12-21 01:42:43	MarkDuplicates	Tracking 744386 as yet unmatched pairs. 737590 records in RAM.
+INFO	2026-12-21 01:42:44	MarkDuplicates	Read    10,000,000 records.  Elapsed time: 00:00:12s.  Time for last 1,000,000:    1s.  Last read position: XII:462,081
+INFO	2026-12-21 01:42:44	MarkDuplicates	Tracking 651213 as yet unmatched pairs. 644251 records in RAM.
+INFO	2026-12-21 01:42:45	MarkDuplicates	Read    11,000,000 records.  Elapsed time: 00:00:13s.  Time for last 1,000,000:    1s.  Last read position: XII:462,832
+INFO	2026-12-21 01:42:45	MarkDuplicates	Tracking 577264 as yet unmatched pairs. 570188 records in RAM.
+INFO	2026-12-21 01:42:46	MarkDuplicates	Read    12,000,000 records.  Elapsed time: 00:00:14s.  Time for last 1,000,000:    1s.  Last read position: XII:463,559
+INFO	2026-12-21 01:42:46	MarkDuplicates	Tracking 458060 as yet unmatched pairs. 450860 records in RAM.
+INFO	2026-12-21 01:42:47	MarkDuplicates	Read    13,000,000 records.  Elapsed time: 00:00:15s.  Time for last 1,000,000:    1s.  Last read position: XII:465,106
+INFO	2026-12-21 01:42:47	MarkDuplicates	Tracking 350738 as yet unmatched pairs. 343323 records in RAM.
+INFO	2026-12-21 01:42:48	MarkDuplicates	Read    14,000,000 records.  Elapsed time: 00:00:16s.  Time for last 1,000,000:    1s.  Last read position: XII:465,713
+INFO	2026-12-21 01:42:48	MarkDuplicates	Tracking 262037 as yet unmatched pairs. 254464 records in RAM.
+INFO	2026-12-21 01:42:50	MarkDuplicates	Read    15,000,000 records.  Elapsed time: 00:00:18s.  Time for last 1,000,000:    1s.  Last read position: XII:466,052
+INFO	2026-12-21 01:42:50	MarkDuplicates	Tracking 236146 as yet unmatched pairs. 228407 records in RAM.
+INFO	2026-12-21 01:42:51	MarkDuplicates	Read    16,000,000 records.  Elapsed time: 00:00:19s.  Time for last 1,000,000:    1s.  Last read position: XII:466,548
+INFO	2026-12-21 01:42:51	MarkDuplicates	Tracking 103289 as yet unmatched pairs. 95390 records in RAM.
+INFO	2026-12-21 01:42:52	MarkDuplicates	Read    17,000,000 records.  Elapsed time: 00:00:20s.  Time for last 1,000,000:    1s.  Last read position: XVI:430,529
+INFO	2026-12-21 01:42:52	MarkDuplicates	Tracking 2818 as yet unmatched pairs. 2818 records in RAM.
+INFO	2026-12-21 01:42:52	MarkDuplicates	Read 17062724 records. 0 pairs never matched.
+INFO	2026-12-21 01:42:52	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2859914304; totalMemory: 3493855232; maxMemory: 4294967296
+INFO	2026-12-21 01:42:52	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:42:52	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:42:54	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:42:54	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:42:54	MarkDuplicates	After generateDuplicateIndexes freeMemory: 2413295712; totalMemory: 3493855232; maxMemory: 4294967296
+INFO	2026-12-21 01:42:54	MarkDuplicates	Marking 3794895 records as duplicates.
+INFO	2026-12-21 01:42:54	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:43:43	MarkDuplicates	Written    10,000,000 records.  Elapsed time: 00:00:48s.  Time for last 10,000,000:   48s.  Last read position: XII:464,557
+INFO	2026-12-21 01:43:58	MarkDuplicates	Before output close freeMemory: 3474085496; totalMemory: 3479175168; maxMemory: 4294967296
+INFO	2026-12-21 01:43:58	MarkDuplicates	After output close freeMemory: 3474084712; totalMemory: 3479175168; maxMemory: 4294967296
+[Mon Dec 21 01:43:58 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 1.45 minutes.
+Runtime.totalMemory()=3479175168
+Removing duplicates: gln3_0_rep2
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:43:59 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/gln3_0_rep2/accepted_hits.bam] OUTPUT=members/afnan/dedup/gln3_0_rep2.dedup.bam METRICS_FILE=members/afnan/dedup/gln3_0_rep2.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:43:59 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:43:59	MarkDuplicates	Start of doWork freeMemory: 28257744; totalMemory: 31457280; maxMemory: 4294967296
+INFO	2026-12-21 01:43:59	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:43:59	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:43:59	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450095.860412'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:44:01	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: XII:452,596
+INFO	2026-12-21 01:44:01	MarkDuplicates	Tracking 66246 as yet unmatched pairs. 63893 records in RAM.
+INFO	2026-12-21 01:44:02	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:453,699
+INFO	2026-12-21 01:44:02	MarkDuplicates	Tracking 135969 as yet unmatched pairs. 133511 records in RAM.
+INFO	2026-12-21 01:44:03	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:454,762
+INFO	2026-12-21 01:44:03	MarkDuplicates	Tracking 204695 as yet unmatched pairs. 202137 records in RAM.
+INFO	2026-12-21 01:44:04	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:456,262
+INFO	2026-12-21 01:44:04	MarkDuplicates	Tracking 262832 as yet unmatched pairs. 260167 records in RAM.
+INFO	2026-12-21 01:44:06	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:06s.  Time for last 1,000,000:    1s.  Last read position: XII:457,090
+INFO	2026-12-21 01:44:06	MarkDuplicates	Tracking 315069 as yet unmatched pairs. 312296 records in RAM.
+INFO	2026-12-21 01:44:07	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:08s.  Time for last 1,000,000:    1s.  Last read position: XII:461,551
+INFO	2026-12-21 01:44:07	MarkDuplicates	Tracking 336312 as yet unmatched pairs. 333434 records in RAM.
+INFO	2026-12-21 01:44:08	MarkDuplicates	Read     7,000,000 records.  Elapsed time: 00:00:09s.  Time for last 1,000,000:    1s.  Last read position: XII:462,788
+INFO	2026-12-21 01:44:08	MarkDuplicates	Tracking 269432 as yet unmatched pairs. 266436 records in RAM.
+INFO	2026-12-21 01:44:09	MarkDuplicates	Read     8,000,000 records.  Elapsed time: 00:00:10s.  Time for last 1,000,000:    1s.  Last read position: XII:463,884
+INFO	2026-12-21 01:44:09	MarkDuplicates	Tracking 188943 as yet unmatched pairs. 185833 records in RAM.
+INFO	2026-12-21 01:44:10	MarkDuplicates	Read     9,000,000 records.  Elapsed time: 00:00:11s.  Time for last 1,000,000:    1s.  Last read position: XII:465,474
+INFO	2026-12-21 01:44:10	MarkDuplicates	Tracking 151974 as yet unmatched pairs. 148757 records in RAM.
+INFO	2026-12-21 01:44:11	MarkDuplicates	Read    10,000,000 records.  Elapsed time: 00:00:12s.  Time for last 1,000,000:    1s.  Last read position: XII:466,354
+INFO	2026-12-21 01:44:11	MarkDuplicates	Tracking 59008 as yet unmatched pairs. 55698 records in RAM.
+INFO	2026-12-21 01:44:12	MarkDuplicates	Read 10693230 records. 0 pairs never matched.
+INFO	2026-12-21 01:44:13	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2699034192; totalMemory: 3179282432; maxMemory: 4294967296
+INFO	2026-12-21 01:44:13	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:44:13	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:44:14	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:44:14	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:44:14	MarkDuplicates	After generateDuplicateIndexes freeMemory: 2098722696; totalMemory: 3179282432; maxMemory: 4294967296
+INFO	2026-12-21 01:44:14	MarkDuplicates	Marking 2341010 records as duplicates.
+INFO	2026-12-21 01:44:14	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:44:56	MarkDuplicates	Before output close freeMemory: 3165803832; totalMemory: 3170893824; maxMemory: 4294967296
+INFO	2026-12-21 01:44:56	MarkDuplicates	After output close freeMemory: 3165803048; totalMemory: 3170893824; maxMemory: 4294967296
+[Mon Dec 21 01:44:56 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 0.95 minutes.
+Runtime.totalMemory()=3170893824
+Removing duplicates: gln3_iBuOH_rep1
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:44:56 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/gln3_iBuOH_rep1/accepted_hits.bam] OUTPUT=members/afnan/dedup/gln3_iBuOH_rep1.dedup.bam METRICS_FILE=members/afnan/dedup/gln3_iBuOH_rep1.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:44:56 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:44:56	MarkDuplicates	Start of doWork freeMemory: 28257208; totalMemory: 31457280; maxMemory: 4294967296
+INFO	2026-12-21 01:44:56	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:44:56	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:44:56	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450096.830604'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:44:58	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:01s.  Time for last 1,000,000:    1s.  Last read position: XII:453,639
+INFO	2026-12-21 01:44:58	MarkDuplicates	Tracking 58646 as yet unmatched pairs. 58183 records in RAM.
+INFO	2026-12-21 01:44:59	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:455,084
+INFO	2026-12-21 01:44:59	MarkDuplicates	Tracking 112325 as yet unmatched pairs. 111849 records in RAM.
+INFO	2026-12-21 01:45:01	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:456,935
+INFO	2026-12-21 01:45:01	MarkDuplicates	Tracking 172806 as yet unmatched pairs. 172317 records in RAM.
+INFO	2026-12-21 01:45:02	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:462,334
+INFO	2026-12-21 01:45:02	MarkDuplicates	Tracking 154193 as yet unmatched pairs. 153689 records in RAM.
+INFO	2026-12-21 01:45:03	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:06s.  Time for last 1,000,000:    1s.  Last read position: XII:464,044
+INFO	2026-12-21 01:45:03	MarkDuplicates	Tracking 110420 as yet unmatched pairs. 109894 records in RAM.
+INFO	2026-12-21 01:45:04	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:07s.  Time for last 1,000,000:    1s.  Last read position: XII:466,256
+INFO	2026-12-21 01:45:04	MarkDuplicates	Tracking 22812 as yet unmatched pairs. 22269 records in RAM.
+INFO	2026-12-21 01:45:05	MarkDuplicates	Read 6494312 records. 0 pairs never matched.
+INFO	2026-12-21 01:45:05	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2262865608; totalMemory: 2613051392; maxMemory: 4294967296
+INFO	2026-12-21 01:45:05	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:45:05	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:45:06	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:45:06	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:45:06	MarkDuplicates	After generateDuplicateIndexes freeMemory: 1532490864; totalMemory: 2613051392; maxMemory: 4294967296
+INFO	2026-12-21 01:45:06	MarkDuplicates	Marking 1830295 records as duplicates.
+INFO	2026-12-21 01:45:06	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:45:29	MarkDuplicates	Before output close freeMemory: 2601669064; totalMemory: 2606759936; maxMemory: 4294967296
+INFO	2026-12-21 01:45:29	MarkDuplicates	After output close freeMemory: 2601668280; totalMemory: 2606759936; maxMemory: 4294967296
+[Mon Dec 21 01:45:29 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 0.55 minutes.
+Runtime.totalMemory()=2606759936
+Removing duplicates: gln3_iBuOH_rep2
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/scratch/grp/msc_appbio/cloud_group_6/env/picard/bin/picard: line 5: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Mon Dec 21 01:45:29 GMT 2026] picard.sam.markduplicates.MarkDuplicates INPUT=[members/afnan/aligned/gln3_iBuOH_rep2/accepted_hits.bam] OUTPUT=members/afnan/dedup/gln3_iBuOH_rep2.dedup.bam METRICS_FILE=members/afnan/dedup/gln3_iBuOH_rep2.metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT    MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates ASSUME_SORTED=false DUPLICATE_SCORING_STRATEGY=SUM_OF_BASE_QUALITIES READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by htsjdk.samtools.util.zip.IntelDeflater in an unnamed module (file:/cephfs/volumes/hpc_data_grp/msc_appbio/70e465a3-ea70-4bd6-b919-9da7af124271/cloud_group_6/env/picard/share/picard-1.126-6/picard.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[Mon Dec 21 01:45:29 GMT 2026] Executing as k25134252@arc-hpc-comp258.create.kcl.ac.uk on Linux 6.12.0-264.27.2.el10_3.x86_64 amd64; OpenJDK 64-Bit Server VM 27.0.1.1-condaforge; Picard version: 1.126(4691ee611ac205d4afe2a1b7a2ea975a6f997426_1417447214) IntelDeflater
+INFO	2026-12-21 01:45:29	MarkDuplicates	Start of doWork freeMemory: 28257088; totalMemory: 31457280; maxMemory: 4294967296
+INFO	2026-12-21 01:45:29	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2026-12-21 01:45:29	MarkDuplicates	Will retain up to 16519104 data points before spilling to disk.
+WARNING	2026-12-21 01:45:29	AbstractOpticalDuplicateFinderCommandLineProgram	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'ERR3450097.876086'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2026-12-21 01:45:31	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: XII:452,009
+INFO	2026-12-21 01:45:31	MarkDuplicates	Tracking 118510 as yet unmatched pairs. 114476 records in RAM.
+INFO	2026-12-21 01:45:33	MarkDuplicates	Read     2,000,000 records.  Elapsed time: 00:00:03s.  Time for last 1,000,000:    1s.  Last read position: XII:452,940
+INFO	2026-12-21 01:45:33	MarkDuplicates	Tracking 99473 as yet unmatched pairs. 95309 records in RAM.
+INFO	2026-12-21 01:45:34	MarkDuplicates	Read     3,000,000 records.  Elapsed time: 00:00:04s.  Time for last 1,000,000:    1s.  Last read position: XII:453,639
+INFO	2026-12-21 01:45:34	MarkDuplicates	Tracking 179418 as yet unmatched pairs. 175145 records in RAM.
+INFO	2026-12-21 01:45:35	MarkDuplicates	Read     4,000,000 records.  Elapsed time: 00:00:05s.  Time for last 1,000,000:    1s.  Last read position: XII:454,064
+INFO	2026-12-21 01:45:35	MarkDuplicates	Tracking 281825 as yet unmatched pairs. 277448 records in RAM.
+INFO	2026-12-21 01:45:36	MarkDuplicates	Read     5,000,000 records.  Elapsed time: 00:00:07s.  Time for last 1,000,000:    1s.  Last read position: XII:454,792
+INFO	2026-12-21 01:45:36	MarkDuplicates	Tracking 403012 as yet unmatched pairs. 398527 records in RAM.
+INFO	2026-12-21 01:45:38	MarkDuplicates	Read     6,000,000 records.  Elapsed time: 00:00:08s.  Time for last 1,000,000:    1s.  Last read position: XII:456,115
+INFO	2026-12-21 01:45:38	MarkDuplicates	Tracking 435373 as yet unmatched pairs. 430746 records in RAM.
+INFO	2026-12-21 01:45:39	MarkDuplicates	Read     7,000,000 records.  Elapsed time: 00:00:09s.  Time for last 1,000,000:    1s.  Last read position: XII:456,621
+INFO	2026-12-21 01:45:39	MarkDuplicates	Tracking 496539 as yet unmatched pairs. 491779 records in RAM.
+INFO	2026-12-21 01:45:40	MarkDuplicates	Read     8,000,000 records.  Elapsed time: 00:00:10s.  Time for last 1,000,000:    1s.  Last read position: XII:456,935
+INFO	2026-12-21 01:45:40	MarkDuplicates	Tracking 603840 as yet unmatched pairs. 598963 records in RAM.
+INFO	2026-12-21 01:45:41	MarkDuplicates	Read     9,000,000 records.  Elapsed time: 00:00:12s.  Time for last 1,000,000:    1s.  Last read position: XII:457,368
+INFO	2026-12-21 01:45:41	MarkDuplicates	Tracking 691231 as yet unmatched pairs. 686274 records in RAM.
+INFO	2026-12-21 01:45:42	MarkDuplicates	Read    10,000,000 records.  Elapsed time: 00:00:13s.  Time for last 1,000,000:    1s.  Last read position: XII:461,141
+INFO	2026-12-21 01:45:42	MarkDuplicates	Tracking 706077 as yet unmatched pairs. 701006 records in RAM.
+INFO	2026-12-21 01:45:44	MarkDuplicates	Read    11,000,000 records.  Elapsed time: 00:00:14s.  Time for last 1,000,000:    1s.  Last read position: XII:462,092
+INFO	2026-12-21 01:45:44	MarkDuplicates	Tracking 638251 as yet unmatched pairs. 633012 records in RAM.
+INFO	2026-12-21 01:45:45	MarkDuplicates	Read    12,000,000 records.  Elapsed time: 00:00:15s.  Time for last 1,000,000:    1s.  Last read position: XII:462,831
+INFO	2026-12-21 01:45:45	MarkDuplicates	Tracking 597705 as yet unmatched pairs. 592387 records in RAM.
+INFO	2026-12-21 01:45:46	MarkDuplicates	Read    13,000,000 records.  Elapsed time: 00:00:16s.  Time for last 1,000,000:    1s.  Last read position: XII:463,360
+INFO	2026-12-21 01:45:46	MarkDuplicates	Tracking 485516 as yet unmatched pairs. 480089 records in RAM.
+INFO	2026-12-21 01:45:47	MarkDuplicates	Read    14,000,000 records.  Elapsed time: 00:00:17s.  Time for last 1,000,000:    1s.  Last read position: XII:464,018
+INFO	2026-12-21 01:45:47	MarkDuplicates	Tracking 459281 as yet unmatched pairs. 453711 records in RAM.
+INFO	2026-12-21 01:45:48	MarkDuplicates	Read    15,000,000 records.  Elapsed time: 00:00:18s.  Time for last 1,000,000:    1s.  Last read position: XII:465,394
+INFO	2026-12-21 01:45:48	MarkDuplicates	Tracking 344864 as yet unmatched pairs. 339145 records in RAM.
+INFO	2026-12-21 01:45:49	MarkDuplicates	Read    16,000,000 records.  Elapsed time: 00:00:20s.  Time for last 1,000,000:    1s.  Last read position: XII:465,785
+INFO	2026-12-21 01:45:49	MarkDuplicates	Tracking 315249 as yet unmatched pairs. 309430 records in RAM.
+INFO	2026-12-21 01:45:51	MarkDuplicates	Read    17,000,000 records.  Elapsed time: 00:00:21s.  Time for last 1,000,000:    1s.  Last read position: XII:466,179
+INFO	2026-12-21 01:45:51	MarkDuplicates	Tracking 201830 as yet unmatched pairs. 195923 records in RAM.
+INFO	2026-12-21 01:45:52	MarkDuplicates	Read    18,000,000 records.  Elapsed time: 00:00:22s.  Time for last 1,000,000:    1s.  Last read position: XII:466,561
+INFO	2026-12-21 01:45:52	MarkDuplicates	Tracking 150248 as yet unmatched pairs. 144253 records in RAM.
+INFO	2026-12-21 01:45:53	MarkDuplicates	Read    19,000,000 records.  Elapsed time: 00:00:23s.  Time for last 1,000,000:    1s.  Last read position: XIV:577,029
+INFO	2026-12-21 01:45:53	MarkDuplicates	Tracking 4732 as yet unmatched pairs. 236 records in RAM.
+INFO	2026-12-21 01:45:53	MarkDuplicates	Read 19196189 records. 0 pairs never matched.
+INFO	2026-12-21 01:45:54	MarkDuplicates	After buildSortedReadEndLists freeMemory: 2843107760; totalMemory: 3577741312; maxMemory: 4294967296
+INFO	2026-12-21 01:45:54	MarkDuplicates	Will retain up to 134217728 duplicate indices before spilling to disk.
+INFO	2026-12-21 01:45:54	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2026-12-21 01:45:55	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2026-12-21 01:45:55	MarkDuplicates	Sorting list of duplicate records.
+INFO	2026-12-21 01:45:56	MarkDuplicates	After generateDuplicateIndexes freeMemory: 2497181536; totalMemory: 3577741312; maxMemory: 4294967296
+INFO	2026-12-21 01:45:56	MarkDuplicates	Marking 5079355 records as duplicates.
+INFO	2026-12-21 01:45:56	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2026-12-21 01:46:46	MarkDuplicates	Written    10,000,000 records.  Elapsed time: 00:00:50s.  Time for last 10,000,000:   50s.  Last read position: XII:463,900
+INFO	2026-12-21 01:47:06	MarkDuplicates	Before output close freeMemory: 3461501976; totalMemory: 3466592256; maxMemory: 4294967296
+INFO	2026-12-21 01:47:06	MarkDuplicates	After output close freeMemory: 3461501192; totalMemory: 3466592256; maxMemory: 4294967296
+[Mon Dec 21 01:47:06 GMT 2026] picard.sam.markduplicates.MarkDuplicates done. Elapsed time: 1.62 minutes.
+Runtime.totalMemory()=3466592256
+All done
+gln3_0_rep1  0.6379
+gln3_0_rep2  0.57162
+gln3_iBuOH_rep1  0.722386
+gln3_iBuOH_rep2  0.710611
+wt_0_rep1  0.468523
+wt_0_rep2  0.483817
+wt_iBuOH_rep1  0.630993
+wt_iBuOH_rep2  0.552719

@@ -4,7 +4,9 @@ Isobutanol and other branched-chain alcohols are promising biofuels and gasoline
 *Saccharomyces cerevisiae* is an attractive candidate for producing these biofuels as it is easy to genetically engineer, immune to phage contamination, and already present in most large-scale bioethanol production processes, which would make industrial transition faster and simpler.
 However, alcohol toxicity remains the major challenge, as while ethanol is known to disrupt cell membranes, ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
 
-This collaborative repository reproduces the NGS analysis by Kuroda et al.'s paper which investigated how *S. cerevisiae* tolerates isobutanol. Our project aims to:
+This collaborative repository reproduces the NGS analysis by Kuroda et al.'s paper which investigated how *S. cerevisiae* tolerates isobutanol. 
+
+Our project aims to:
 * Rebuild the workflow independently using clearly annotated, reproducible code.
 * Present the findings in a structured scientific write-up supported by figures.
 * Evaluate reproducibility across both technical implementation and scientific conclusions.
@@ -32,6 +34,14 @@ yeast-isobutanol-rnaseq-repro/
 ├── scripts/                    -> Scripts used in this project to reproduce results
 │   └── Reproducibility_Pipeline.Rmd
 ├── env/                        -> Environment created to recreate the paper (for FAIR principles) (Conda env)
+│   ├── original_packages/
+│   │   ├── cufflinks.yml
+│   │   ├── pass2.yml
+│   │   ├── picard.yml
+│   │   ├── qc.yml
+│   │   ├── rseqc.yml
+│   │   ├── samtools.yml
+│   │   └── tophat.yml
 │   └── README.md
 ├── renv/                       -> Contains the R environment for reproducibility and README.md on how to use (R env)
 │   ├── .gitignore
@@ -71,7 +81,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 - Cufflinks (Version 2.2.1)
 > Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.  
-> Reads mapping to rRNA, tRNAm and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.  
+> Reads mapping to rRNA, tRNA and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.  
 > [source link from paper](https://github.com/cole-trapnell-lab/cufflinks)
 
 - Cuffdiff (Version 2.2.1)
@@ -81,8 +91,8 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 > [source link from paper](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff)
 
 - Microsoft Excel and Cluster3.0
-> Heatmaps from hierachically clustered Z-scores by Cluster3.0 generated then by Excel.  
-> For analysis of data from deletion mutatnt screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
+> Heatmaps from hierarchically clustered Z-scores by Cluster3.0 generated then by Excel.  
+> For analysis of data from deletion mutant screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
 
 - R and packages Bioconductor and EnhancedVolcano
 > No version given. Used to generate the volcano plots.  
@@ -95,7 +105,8 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 <br>
 
 **By us:**
-> TBD
+- R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+- RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
 
 R packages:
 - renv (1.3.1)
