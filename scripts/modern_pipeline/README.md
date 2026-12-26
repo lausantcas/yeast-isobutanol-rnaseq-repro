@@ -3,7 +3,6 @@
 This part of the project re-analyses the E-MTAB-8175 RNA-seq data with a current workflow (fastp → STAR → featureCounts → DESeq2), alongside the group's reproduction using the paper's original tools (TopHat → Cufflinks → Cuffdiff). The results are compared gene by gene with the authors' own Cuffdiff output, which they deposited with ArrayExpress.
 
 ## Table of Contents
-- File Tree
 - Using the Environments
 - Version Control
 - Running the Scripts
@@ -11,41 +10,6 @@ This part of the project re-analyses the E-MTAB-8175 RNA-seq data with a current
 - Reproducibility Reflection
 - Sources & References
 - Author Contributions
-
-## File Tree:
-```
-yeast-isobutanol-rnaseq-repro/
-├── data/
-│   ├── raw_data/
-│   │   ├── E-MTAB-8175_samples.tsv                     -> sample sheet (runs, strain, condition, MD5s)
-│   │   ├── Summary_of_RNA-seq_analysis_of_duplicates.txt -> authors' Cuffdiff results (ArrayExpress)
-│   │   └── fastq/                                      -> raw FASTQs (downloaded by 1_download.sh, not on GitHub)
-│   ├── processed_data/
-│   │   ├── counts/                                     -> featureCounts matrix + gene annotation
-│   │   ├── deseq2/                                     -> DE tables for each comparison + summary.tsv
-│   │   ├── go/                                         -> GO enrichment tables + pathway gene sets
-│   │   └── comparison/                                 -> our results vs the paper's, per gene
-│   └── qc/                                             -> FastQC, fastp, STAR logs, MultiQC report
-├── figures/
-│   └── modern_pipeline/                                -> figures 1-12 from this pipeline
-├── scripts/
-│   ├── Modern_Pipeline.Rmd                             -> R notebook: DESeq2, figures, GO, comparison with paper
-│   ├── Modern_Pipeline.html                            -> knitted notebook
-│   └── modern_pipeline/
-│       ├── 0_reference.sh                              -> reference genome + annotation
-│       ├── 1_download.sh                               -> download FASTQs from ENA
-│       ├── 2_qc_trim.sh                                -> FastQC + fastp
-│       ├── 3_star_align.sh                             -> STAR alignment
-│       ├── 4_featurecounts.sh                          -> counts per gene
-│       ├── 5_deseq2.R                                  -> differential expression
-│       ├── 6_figures.R                                 -> PCA, volcano plots, heatmaps
-│       ├── 7_go.py                                     -> GO enrichment
-│       ├── 8_compare_with_paper.py                     -> comparison with the authors' results
-│       ├── run_all.slurm                               -> whole pipeline as one HPC job
-│       └── README.md                                   -> this file
-└── env/
-    └── modern_environment.yml                          -> conda environment for this pipeline
-```
 
 ## Using the Environments
 
