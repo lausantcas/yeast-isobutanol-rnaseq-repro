@@ -39,7 +39,7 @@ yeast-isobutanol-rnaseq-repro/
 │   │       ├── Summary_of_RNA-seq_analysis_of_duplicates.txt -> authors' Cuffdiff results (ArrayExpress)
 │   │       └── fastq/                                        -> raw FASTQs (downloaded by 1_download.sh, not on GitHub)
 │   └── paper_pipeline/
-│       └── logs/
+│       └── logs/                                             -> execution logs
 ├── env/                                                      -> Environments created to recreate the paper (Conda env)
 │   ├── paper_pipeline/
 │   │   ├── cufflinks.yml
