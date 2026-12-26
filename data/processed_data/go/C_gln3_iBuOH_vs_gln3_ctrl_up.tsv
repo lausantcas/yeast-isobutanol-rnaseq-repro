@@ -1,3 +1,0 @@
-GO	term	depth	genes_in_list	list_size	genes_in_background	background_size	p_uncorrected	p_fdr_bh	genes
-GO:0071554	cell wall organization or biogenesis	2	9	43	133	3653	1.69e-05	0.0329	YDR055W,YGR189C,YHR030C,YJR150C,YKL161C,YKL163W,YLR121C,YLR194C,YMR238W
-GO:0071852	fungal-type cell wall organization or biogenesis	3	9	43	127	3653	1.16e-05	0.0329	YDR055W,YGR189C,YHR030C,YJR150C,YKL161C,YKL163W,YLR121C,YLR194C,YMR238W

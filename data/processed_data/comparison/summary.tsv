@@ -1,5 +1,0 @@
-comparison	genes_compared	spearman_log2FC	paper_DE_paper	ours_DE_paper	overlap_paper	pct_paper_recovered_paper	jaccard_paper	paper_DE_fdr	ours_DE_fdr	overlap_fdr	pct_paper_recovered_fdr	jaccard_fdr
-A_WT_iBuOH_vs_WT_ctrl	5486	0.826	606	658	442	75.4	0.574	202	348	186	94.4	0.544
-B_gln3_iBuOH_vs_WT_iBuOH	5486	0.756	234	216	140	64.8	0.502	64	66	45	71.4	0.562
-C_gln3_iBuOH_vs_gln3_ctrl	5486	0.805	338	361	236	75.2	0.558	109	151	88	84.6	0.54
-D_gln3_ctrl_vs_WT_ctrl	5486	0.786	187	180	101	57.1	0.417	38	8	3	8.6	0.079
