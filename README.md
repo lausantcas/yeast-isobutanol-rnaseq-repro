@@ -131,7 +131,7 @@ For reproducing our packages and environments both in R and Conda, please refer 
 
 ## Running the Scripts
 
-> *how to run the scripts, any special indications on any steps, ie what is necessary to be able follow our methods/run our code/achieve our results*
+For further information on running each of our pipelines and results, please refer to the markdown documents found within the `scripts/` directory.
 
 ## REPORT (⚠️ Remove section prior to submission)
 
