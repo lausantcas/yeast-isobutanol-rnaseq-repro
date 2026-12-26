@@ -97,7 +97,7 @@ yeast-isobutanol-rnaseq-repro/
 ├── .gitignore
 ├── README.md
 ├── paper.pdf
-└── renv.lockREADME.md
+└── renv.lock
 ```
 
 ## Using the Environments
