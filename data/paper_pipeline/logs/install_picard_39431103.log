@@ -1,0 +1,119 @@
++ module load anaconda3/2025.12-2       # make Conda available
++ eval "$(conda shell.bash hook)"       # let conda activate work in this shell
+Conda 25.11.1 is loaded. Activate an environment with: conda activate <name>
+2 channel Terms of Service accepted
+Channels:
+ - bioconda
+ - conda-forge
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / done
+Solving environment: \ | done
+
+
+==> WARNING: A newer version of conda exists. <==
+    current version: 25.11.1
+    latest version: 26.11.0
+
+Please update conda by running
+
+    $ conda update -n base -c defaults conda
+
+
+
+## Package Plan ##
+
+  environment location: /scratch/grp/msc_appbio/cloud_group_6/env/picard
+
+  added / updated specs:
+    - picard=1.126
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    picard-1.126               |       h9ee0642_6         3.4 MB  bioconda
+    ------------------------------------------------------------
+                                           Total:         3.4 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu 
+  alsa-lib           conda-forge/linux-64::alsa-lib-1.2.16.1-h7cc23a3_1 
+  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_10 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-hbd8a1cb_0 
+  cairo              conda-forge/linux-64::cairo-1.18.6-h9f5ca07_3 
+  font-ttf-dejavu-s~ conda-forge/noarch::font-ttf-dejavu-sans-mono-2.37-hc364b38_1 
+  font-ttf-inconsol~ conda-forge/noarch::font-ttf-inconsolata-3.000-hc364b38_1 
+  font-ttf-source-c~ conda-forge/noarch::font-ttf-source-code-pro-2.038-hc364b38_1 
+  font-ttf-ubuntu    conda-forge/noarch::font-ttf-ubuntu-0.83-hc364b38_5 
+  fontconfig         conda-forge/linux-64::fontconfig-2.18.4-h4db4eae_0 
+  fonts-conda-ecosy~ conda-forge/noarch::fonts-conda-ecosystem-1-hc364b38_1 
+  fonts-conda-forge  conda-forge/noarch::fonts-conda-forge-1-hc364b38_1 
+  giflib             conda-forge/linux-64::giflib-6.1.3-hebe6cf0_2 
+  graphite2          conda-forge/linux-64::graphite2-1.3.15-h54a6638_1 
+  icu                conda-forge/linux-64::icu-79.1-py314hb486520_0 
+  keyutils           conda-forge/linux-64::keyutils-1.6.3-hebe6cf0_2 
+  krb5               conda-forge/linux-64::krb5-1.22.5-hcdfc7bb_0 
+  lcms2              conda-forge/linux-64::lcms2-2.20-h9073bf1_0 
+  lerc               conda-forge/linux-64::lerc-4.3.0-he78707d_0 
+  libbrotlicommon    conda-forge/linux-64::libbrotlicommon-1.2.1-h39a168f_1 
+  libbrotlidec       conda-forge/linux-64::libbrotlidec-1.2.1-ha411449_1 
+  libcups            conda-forge/linux-64::libcups-2.4.21-h78cb948_0 
+  libdeflate         conda-forge/linux-64::libdeflate-1.27-h3e2fecd_0 
+  libedit            conda-forge/linux-64::libedit-3.1.20260512-pl5321h373387f_0 
+  libexpat           conda-forge/linux-64::libexpat-2.11.0-hd2095e1_0 
+  libffi             conda-forge/linux-64::libffi-3.7.0-h81df57d_1 
+  libfreetype        conda-forge/linux-64::libfreetype-2.15.0-hfc2019e_2 
+  libfreetype6       conda-forge/linux-64::libfreetype6-2.15.0-h2c64f3f_2 
+  libgcc             conda-forge/linux-64::libgcc-16.2.0-ha9f2e26_8 
+  libglib            conda-forge/linux-64::libglib-2.90.3-hb382ddc_0 
+  libgomp            conda-forge/linux-64::libgomp-16.2.0-he0feb66_8 
+  libharfbuzz        conda-forge/linux-64::libharfbuzz-15.2.0-h3ca84f1_1 
+  libiconv           conda-forge/linux-64::libiconv-1.18-h0cb94f2_3 
+  libjpeg-turbo      conda-forge/linux-64::libjpeg-turbo-3.2.2-hebe6cf0_2 
+  liblzma            conda-forge/linux-64::liblzma-5.8.5-h7cc23a3_0 
+  libpng             conda-forge/linux-64::libpng-1.6.59-h922cc85_0 
+  libstdcxx          conda-forge/linux-64::libstdcxx-16.2.0-h934c35e_8 
+  libtiff            conda-forge/linux-64::libtiff-4.7.2-h57b6509_4 
+  libuuid            conda-forge/linux-64::libuuid-2.42.4-hcfc3c73_1 
+  libwebp-base       conda-forge/linux-64::libwebp-base-1.6.0-hd42ef1d_1 
+  libxcb             conda-forge/linux-64::libxcb-1.17.0-hb83e432_3 
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-hc0fcb76_4 
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_1 
+  openjdk            conda-forge/linux-64::openjdk-27.0.1.1-h2f8d1b8_28 
+  openssl            conda-forge/linux-64::openssl-3.6.5-h781a0a9_0 
+  pcre2              conda-forge/linux-64::pcre2-10.49-h8b3dc9c_0 
+  picard             bioconda/linux-64::picard-1.126-h9ee0642_6 
+  pixman             conda-forge/linux-64::pixman-0.46.4-h54a6638_3 
+  pthread-stubs      conda-forge/linux-64::pthread-stubs-0.4-h7cc23a3_1004 
+  xorg-libice        conda-forge/linux-64::xorg-libice-1.1.2-h280c20c_0 
+  xorg-libsm         conda-forge/linux-64::xorg-libsm-1.2.6-h0d788c3_1 
+  xorg-libx11        conda-forge/linux-64::xorg-libx11-1.8.14-hb83e432_0 
+  xorg-libxau        conda-forge/linux-64::xorg-libxau-1.0.12-h7cc23a3_2 
+  xorg-libxdmcp      conda-forge/linux-64::xorg-libxdmcp-1.1.5-h7cc23a3_2 
+  xorg-libxext       conda-forge/linux-64::xorg-libxext-1.3.7-h7cc23a3_1 
+  xorg-libxfixes     conda-forge/linux-64::xorg-libxfixes-6.0.2-h7cc23a3_1 
+  xorg-libxi         conda-forge/linux-64::xorg-libxi-1.8.4-h7cc23a3_0 
+  xorg-libxrandr     conda-forge/linux-64::xorg-libxrandr-1.5.5-h7cc23a3_1 
+  xorg-libxrender    conda-forge/linux-64::xorg-libxrender-0.9.13-h7cc23a3_0 
+  xorg-libxt         conda-forge/linux-64::xorg-libxt-1.3.1-h7cc23a3_1 
+  xorg-libxtst       conda-forge/linux-64::xorg-libxtst-1.2.6-h7cc23a3_0 
+  zstd               conda-forge/linux-64::zstd-1.6.0-h5c3369b_0 
+
+
+
+Downloading and Extracting Packages: ...working...picard-1.126         | 3.4 MB    |            |   0% picard-1.126         | 3.4 MB    |            |   0% picard-1.126         | 3.4 MB    | 9          |   9% picard-1.126         | 3.4 MB    | ##2        |  23% picard-1.126         | 3.4 MB    | ####9      |  50% picard-1.126         | 3.4 MB    | ########## | 100% picard-1.126         | 3.4 MB    | ########## | 100% picard-1.126         | 3.4 MB    | ########## | 100%                                                       done
+Preparing transaction: - \ | / - \ | / - \ | / done
+Verifying transaction: \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ done
+Executing transaction: / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ done
+#
+# To activate this environment, use
+#
+#     $ conda activate /scratch/grp/msc_appbio/cloud_group_6/env/picard
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+

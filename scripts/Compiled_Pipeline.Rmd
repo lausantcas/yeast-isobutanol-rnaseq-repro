@@ -1,0 +1,126 @@
+---
+title: "RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)"
+author: "Laura Santos Casas, Afnan Amaireh, Luxjan Ketheeswaran"
+date: "`r Sys.Date()`"
+output: html_document
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 7,
+  fig.height = 4.5,
+  dpi = 300
+)
+```
+
+## Introduction to the project
+
+Isobutanol and related branched-chain alcohols are promising advanced biofuels and potential gasoline substitutes. This is in particular due to their superior fuel properties compared to ethanol with higher energy density and reduced volatility, making them far better suited to existing distribution and fuel infrastructure[@kuroda2019].
+
+The yeast *Saccharomyces cerevisiae* is the chosen host for Kuroda et al.'s paper due to its nature as an attractive host for producing these fuels given that it is easy to engineer as well as its immunity to phage infection. Moreover, *S. cerevisiae* already underpins most large-scale industrial bioethanol fermentation production processes, meaning that adapting current facilities could streamline scale-up toward higher-alcohol production through retrofitting these processes[@kuroda2019].
+
+Production, however, is limited by the toxicity of the product to the cell. Part of this toxicity may be due to the cell's own adaptive response as yeast releases branched-chain alcohols when amino acids are degraded through the Ehrlich pathway. As such, it is thought that the yeast cells have evolved to read the presence of these alcohols as a signal of nitrogen scarcity[@kuroda2019; @hazelwood2008; @ashe2001].
+
+Additionally, it has been shown that ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol[@kuroda2019]. Whilst *S. cerevisiae* naturally withstands ethanol concentrations up to 18% (v/v), higher alcohols are substantially more toxic[@knoshaug2009]. Ethanol disrupts membrane integrity by elevating fluidity and ion permeability and destabilising proton balance, whereas toxicity responses to higher alcohols are distinct and less well characterised[@kuroda2019].
+
+Kuroda et al.'s[@kuroda2019] paper thus investigates the yeast response of *S. cerevisiae* to isobutanol and the mechanisms that underlie the specific toxicity and tolerance to isobutanol. They utilised genome-wide screenings of the yeast deletion library to find isobutanol sensitivity and tolerance. They reported that the deletion of pentose phosphate pathway genes *GND1* or *ZWF1* cause hypersensitivity to isobutanol whilst not to ethanol. On the other hand, the deletion of *GLN3* specifically increases tolerance to branched-chain alcohols. To explain the screening result of *GLN3*, they performed RNA-seq on wild-type and *gln3Δ* strains grown with or without the presence of 1.3% isobutanol. These were performed using two independent biological replicates per condition, thus the RNA-seq dataset has 8 samples in total.
+
+From their analyses, they concluded that isobutanol triggers a nitrogen starvation response through *GLN3* and *GCN4*. This response upregulates amino acid biosynthesis and nitrogen scavenging, while also repressing cell wall biogenesis, glycolysis and membrane lipid biosynthesis. As such they suggested that the *gln3Δ* cells avoided this response, thus increasing their isobutanol tolerance.
+
+The growth screens and pentose phosphate pathway phenotypic analyses all rest on phenotypic and supplementary processed data rather than sequencing reads, so they fall outside of the scope of this project's reproduction given the brief. Here we evaluate the technical and scientific reproducibility of these transcriptomic findings by re-analysing the raw E-MTAB-8175 RNA-seq data.
+
+Our aims are:  
+1. re-analyse the reads with an independently implemented pipeline following the published methods as closely as possible;  
+2. test whether we are able to reproduce the reported transcriptional response of wild-type cells to isobutanol and the differences between *gln3Δ* and wild-type in isobutanol;  
+3. assess the reproducibility of the paper and how sensitive the conclusions are to analysis using newer software where needed to replace deprecated versions.
+
+## Paper's Methods:
+
+**Wet Lab (Out of scope)**
+1. Grow the cells. Wild-type (BY4741) and *gln3Δ* yeast were grown for 12 hours with or without 1.3% isobutanol, giving 4 conditions with 2 replicates each.
+
+2. 
+
+## Our Reproduction of the RNA-seq Analysis
+
+```{bash, eval=FALSE}
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+To be able to reproduce our environment, we created `.YML` files of our packages and versions for reproducibility. To be able to generate these, we ran the following command:
+
+```{bash, eval=FALSE}
+conda env export -p /scratch/grp/msc_appbio/cloud_group_6/env/<env_name> --from-history | grep -v "^prefix: " > /scratch/grp/msc_appbio/cloud_group_6/envs/<env_name>.yml
+```
+
+Each `.YML` file can be found in the `env/` folder in our Git repository. From these, it is then possible to reproduce the environment using the following command for each package env:
+
+```{bash, eval=FALSE}
+conda env create -p ./env/<env_name> -f envs/<env_name>.yml
+```
+
+
+## R analysis of reproduced results
+
+```{r}
+
+```
+
+
+## Software, Packages, and Data versions used in the paper:
+
+- *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)  
+[source link from paper](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases)
+
+- GO Term Finder  
+Used for GO term enrichment analysis  
+[source link from paper](https://www.yeastgenome.org/goTermFinder)
+
+- TopHat (Version 2.0.9)  
+For sequence mapping RNA-seq reads to reference *S. cerevisiae*.  
+[source link from paper](http://ccb.jhu.edu/software/tophat/index.shtml)
+
+- PicardTools (Version 1.105)  
+Used to sort the mapped reads and remove PCR duplicates.  
+[source link from paper](http://broadinstitute.github.io/picard)
+
+- Cufflinks (Version 2.2.1)  
+Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.  
+Reads mapping to rRNA, tRNA and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.  
+[source link from paper](https://github.com/cole-trapnell-lab/cufflinks)
+
+- Cuffdiff (Version 2.2.1)  
+Used to normalise datasets and calculate the fold changes and their statistical significance of two independent biological replicates.  
+To avoid infinite fold changes, a value of one was added to all FPKM values.
+Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.  
+[source link from paper](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff)
+
+- Microsoft Excel and Cluster3.0  
+Heatmaps from hierarchically clustered Z-scores by Cluster3.0 generated then by Excel.  
+For analysis of data from deletion mutant screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
+
+- R and packages Bioconductor and EnhancedVolcano  
+No version given. Used to generate the volcano plots.  
+Each point in volcano plot represents one gene whose position is determined by the average log2 fold change (x-axis) and -log10 p-value (y-axis) from two independent experiments.  
+Dashed lines on their original plots indicate cutoffs where |log2 fold change| 1 and the p-value 0.05.
+
+- Statistical significance evaluated using a two-tailed Student's *t*-test.  
+Error bars in original plots represent the SEM of three, four, or six independent experiments.
+
+## References

@@ -1,0 +1,112 @@
++ module load anaconda3/2025.12-2       # make Conda available
++ eval "$(conda shell.bash hook)"       # let conda activate work in this shell
+Conda 25.11.1 is loaded. Activate an environment with: conda activate <name>
+
+        ==========     _____ _    _ ____  _____  ______          _____  
+        =====         / ____| |  | |  _ \|  __ \|  ____|   /\   |  __ \ 
+          =====      | (___ | |  | | |_) | |__) | |__     /  \  | |  | |
+            ====      \___ \| |  | |  _ <|  _  /|  __|   / /\ \ | |  | |
+              ====    ____) | |__| | |_) | | \ \| |____ / ____ \| |__| |
+        ==========   |_____/ \____/|____/|_|  \_\______/_/    \_\_____/
+	  v2.1.1
+
+//========================== featureCounts setting ===========================\\
+||                                                                            ||
+||             Input files : 8 BAM files                                      ||
+||                                                                            ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                           Aligned.sortedByCoord.out.bam                    ||
+||                                                                            ||
+||             Output file : counts.txt                                       ||
+||                 Summary : counts.txt.summary                               ||
+||              Paired-end : yes                                              ||
+||        Count read pairs : yes                                              ||
+||              Annotation : yeast_genes.gtf (GTF)                            ||
+||      Dir for temp files : members/afnan/pass2/counts                       ||
+||                                                                            ||
+||                 Threads : 4                                                ||
+||                   Level : meta-feature level                               ||
+||      Multimapping reads : not counted                                      ||
+|| Multi-overlapping reads : not counted                                      ||
+||   Min overlapping bases : 1                                                ||
+||                                                                            ||
+\\============================================================================//
+
+//================================= Running ==================================\\
+||                                                                            ||
+|| Load annotation file yeast_genes.gtf ...                                   ||
+||    Features : 7507                                                         ||
+||    Meta-features : 7127                                                    ||
+||    Chromosomes/contigs : 17                                                ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 3598116                                              ||
+||    Successfully assigned alignments : 211904 (5.9%)                        ||
+||    Running time : 0.09 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 6023083                                              ||
+||    Successfully assigned alignments : 585426 (9.7%)                        ||
+||    Running time : 0.14 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 4592808                                              ||
+||    Successfully assigned alignments : 185221 (4.0%)                        ||
+||    Running time : 0.11 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 4030821                                              ||
+||    Successfully assigned alignments : 245113 (6.1%)                        ||
+||    Running time : 0.09 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 8030860                                              ||
+||    Successfully assigned alignments : 507171 (6.3%)                        ||
+||    Running time : 0.24 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 5727315                                              ||
+||    Successfully assigned alignments : 262970 (4.6%)                        ||
+||    Running time : 0.14 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 3654210                                              ||
+||    Successfully assigned alignments : 86601 (2.4%)                         ||
+||    Running time : 0.08 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Aligned.sortedByCoord.out.bam...                          ||
+||    Strand specific : reversely stranded                                    ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 10070597                                             ||
+||    Successfully assigned alignments : 391694 (3.9%)                        ||
+||    Running time : 0.28 minutes                                             ||
+||                                                                            ||
+|| Write the final count table.                                               ||
+|| Write the read assignment summary.                                         ||
+||                                                                            ||
+|| Summary of counting results can be found in file "members/afnan/pass2/cou  ||
+|| nts/counts.txt.summary"                                                    ||
+||                                                                            ||
+\\============================================================================//
+
+All done

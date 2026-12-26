@@ -1,0 +1,100 @@
++ module load anaconda3/2025.12-2       # make Conda available
++ eval "$(conda shell.bash hook)"       # let conda activate work in this shell
+Conda 25.11.1 is loaded. Activate an environment with: conda activate <name>
+	STAR --runMode genomeGenerate --runThreadN 4 --genomeDir data/reference/star_index --genomeFastaFiles data/reference/yeast_genome.fa --sjdbGTFfile data/reference/yeast_genes.gtf --sjdbOverhang 75 --genomeSAindexNbases 10
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:27:31 ..... started STAR run
+Dec 22 18:27:31 ... starting to generate Genome files
+Dec 22 18:27:31 ..... processing annotations GTF
+Dec 22 18:27:32 ... starting to sort Suffix Array. This may take a long time...
+Dec 22 18:27:32 ... sorting Suffix Array chunks and saving them to disk...
+Dec 22 18:27:34 ... loading chunks from disk, packing SA...
+Dec 22 18:27:34 ... finished generating suffix array
+Dec 22 18:27:34 ... generating Suffix Array index
+Dec 22 18:27:34 ... completed Suffix Array index
+Dec 22 18:27:34 ..... inserting junctions into the genome indices
+Dec 22 18:27:35 ... writing Genome to disk ...
+Dec 22 18:27:35 ... writing Suffix Array to disk ...
+Dec 22 18:27:35 ... writing SAindex to disk
+Dec 22 18:27:35 ..... finished successfully
+Aligning wt_0_rep1
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/wt_0_rep1_R1.fastq.gz data/raw_data/wt_0_rep1_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/wt_0_rep1/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:27:35 ..... started STAR run
+Dec 22 18:27:35 ..... loading genome
+Dec 22 18:27:35 ..... started mapping
+Dec 22 18:28:12 ..... finished mapping
+Dec 22 18:28:12 ..... started sorting BAM
+Dec 22 18:28:19 ..... finished successfully
+Aligning wt_0_rep2
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/wt_0_rep2_R1.fastq.gz data/raw_data/wt_0_rep2_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/wt_0_rep2/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:28:19 ..... started STAR run
+Dec 22 18:28:19 ..... loading genome
+Dec 22 18:28:19 ..... started mapping
+Dec 22 18:29:01 ..... finished mapping
+Dec 22 18:29:01 ..... started sorting BAM
+Dec 22 18:29:16 ..... finished successfully
+Aligning wt_iBuOH_rep1
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/wt_iBuOH_rep1_R1.fastq.gz data/raw_data/wt_iBuOH_rep1_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/wt_iBuOH_rep1/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:29:16 ..... started STAR run
+Dec 22 18:29:16 ..... loading genome
+Dec 22 18:29:16 ..... started mapping
+Dec 22 18:29:46 ..... finished mapping
+Dec 22 18:29:46 ..... started sorting BAM
+Dec 22 18:29:58 ..... finished successfully
+Aligning wt_iBuOH_rep2
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/wt_iBuOH_rep2_R1.fastq.gz data/raw_data/wt_iBuOH_rep2_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/wt_iBuOH_rep2/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:29:58 ..... started STAR run
+Dec 22 18:29:58 ..... loading genome
+Dec 22 18:29:58 ..... started mapping
+Dec 22 18:30:26 ..... finished mapping
+Dec 22 18:30:26 ..... started sorting BAM
+Dec 22 18:30:34 ..... finished successfully
+Aligning gln3_0_rep1
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/gln3_0_rep1_R1.fastq.gz data/raw_data/gln3_0_rep1_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/gln3_0_rep1/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:30:34 ..... started STAR run
+Dec 22 18:30:34 ..... loading genome
+Dec 22 18:30:34 ..... started mapping
+Dec 22 18:31:29 ..... finished mapping
+Dec 22 18:31:29 ..... started sorting BAM
+Dec 22 18:32:02 ..... finished successfully
+Aligning gln3_0_rep2
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/gln3_0_rep2_R1.fastq.gz data/raw_data/gln3_0_rep2_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/gln3_0_rep2/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:32:02 ..... started STAR run
+Dec 22 18:32:02 ..... loading genome
+Dec 22 18:32:02 ..... started mapping
+Dec 22 18:32:39 ..... finished mapping
+Dec 22 18:32:39 ..... started sorting BAM
+Dec 22 18:32:52 ..... finished successfully
+Aligning gln3_iBuOH_rep1
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/gln3_iBuOH_rep1_R1.fastq.gz data/raw_data/gln3_iBuOH_rep1_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/gln3_iBuOH_rep1/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:32:52 ..... started STAR run
+Dec 22 18:32:52 ..... loading genome
+Dec 22 18:32:52 ..... started mapping
+Dec 22 18:33:13 ..... finished mapping
+Dec 22 18:33:13 ..... started sorting BAM
+Dec 22 18:33:20 ..... finished successfully
+Aligning gln3_iBuOH_rep2
+	STAR --runThreadN 4 --genomeDir data/reference/star_index --readFilesIn data/raw_data/gln3_iBuOH_rep2_R1.fastq.gz data/raw_data/gln3_iBuOH_rep2_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix members/afnan/pass2/star/gln3_iBuOH_rep2/
+	STAR version: 2.7.10b   compiled: 2022-11-01T09:53:26-04:00 :/home/dobin/data/STAR/STARcode/STAR.master/source
+Dec 22 18:33:20 ..... started STAR run
+Dec 22 18:33:20 ..... loading genome
+Dec 22 18:33:20 ..... started mapping
+Dec 22 18:34:20 ..... finished mapping
+Dec 22 18:34:20 ..... started sorting BAM
+Dec 22 18:35:00 ..... finished successfully
+All done
+members/afnan/pass2/star/gln3_0_rep1/Log.final.out:                        Uniquely mapped reads % |	17.71%
+members/afnan/pass2/star/gln3_0_rep2/Log.final.out:                        Uniquely mapped reads % |	13.47%
+members/afnan/pass2/star/gln3_iBuOH_rep1/Log.final.out:                        Uniquely mapped reads % |	7.48%
+members/afnan/pass2/star/gln3_iBuOH_rep2/Log.final.out:                        Uniquely mapped reads % |	11.79%
+members/afnan/pass2/star/wt_0_rep1/Log.final.out:                        Uniquely mapped reads % |	16.13%
+members/afnan/pass2/star/wt_0_rep2/Log.final.out:                        Uniquely mapped reads % |	25.45%
+members/afnan/pass2/star/wt_iBuOH_rep1/Log.final.out:                        Uniquely mapped reads % |	12.16%
+members/afnan/pass2/star/wt_iBuOH_rep2/Log.final.out:                        Uniquely mapped reads % |	17.33%

@@ -1,0 +1,7 @@
+name: /scratch/grp/msc_appbio/cloud_group_6/env/cufflinks
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - cufflinks=2.2.1
