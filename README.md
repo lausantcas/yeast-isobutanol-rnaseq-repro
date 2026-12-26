@@ -107,51 +107,24 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 ## Version Control
 
-**Software, Packages, and Data versions used:**
+### Software, packages and statistical methods used in the original study
 
-**By the paper:**
-- *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, *Saccharomyces* Genome Database)
-> [source link from paper](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases)
-
-- GO Term Finder
-> Used for GO term enrichment analysis  
-> [source link from paper](https://www.yeastgenome.org/goTermFinder)
-
-- TopHat (Version 2.0.9)
-> For sequence mapping RNA-seq reads to reference *S. cerevisiae*.  
-> [source link from paper](http://ccb.jhu.edu/software/tophat/index.shtml)
-
-- PicardTools (Version 1.105)
-> Used to sort the mapped reads and remove PCR duplicates.  
-> [source link from paper](http://broadinstitute.github.io/picard)
-
-- Cufflinks (Version 2.2.1)
-> Transcript quantification (reported as FPKM, ie. fragments per kilobase of transcript per million fragments mapped) from RNA-seq data.  
-> Reads mapping to rRNA, tRNA and non-coding RNA excluded from quantification to improve robustness of estimation of differential expression.  
-> [source link from paper](https://github.com/cole-trapnell-lab/cufflinks)
-
-- Cuffdiff (Version 2.2.1)
-> Used to normalise datasets and calculate the fold changes and their statistical significance of two independent biological replicates.  
-> To avoid infinite fold changes, a value of one was added to all FPKM values.
-> Adjusted FPKM values were then log2 transformed, and row Z-scores for each gene were calculated relative to the log2 FPKM of each gene in the WT strain grown without isobutanol.  
-> [source link from paper](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff)
-
-- Microsoft Excel and Cluster3.0
-> Heatmaps from hierarchically clustered Z-scores by Cluster3.0 generated then by Excel.  
-> For analysis of data from deletion mutant screens, these used sorted tolerance factor data. Data of the WT strain was attached to the left end of the heatmaps.
-
-- R and packages Bioconductor and EnhancedVolcano
-> No version given. Used to generate the volcano plots.  
-> Each point in volcano plot represents one gene whose position is determined by the average log2 fold change (x-axis) and -log10 p-value (y-axis) from two independent experiments.  
-> Dashed lines on their original plots indicate cutoffs where |log2 fold change| > 1 and the p-value 0.05.
-
-- Statistical significance evaluated using a two-tailed Student's *t*-test.
-> Error bars in original plots represent the SEM of three, four, or six independent experiments.
+| Software / Resource | Version | Purpose and methodology |
+|---|---|---|
+| [*S. cerevisiae* reference genome](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases) | R64-1-1 | Reference genome sequence of strain S288c obtained from the *Saccharomyces* Genome Database (SGD). |
+| [GO Term Finder](https://www.yeastgenome.org/goTermFinder) | Not reported | Gene Ontology (GO) term enrichment analysis. |
+| [TopHat](http://ccb.jhu.edu/software/tophat/index.shtml) | 2.0.9 | Alignment of RNA-seq reads to the *S. cerevisiae* reference genome. |
+| [PicardTools](http://broadinstitute.github.io/picard) | 1.105 | Sorting of mapped reads and removal of PCR duplicates. |
+| [Cufflinks](https://github.com/cole-trapnell-lab/cufflinks) | 2.2.1 | Transcript quantification in FPKM (fragments per kilobase of transcript per million fragments mapped). Reads mapping to rRNA, tRNA and non-coding RNA were excluded to improve the robustness of differential expression estimates. |
+| [Cuffdiff](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff) | 2.2.1 | Dataset normalisation, fold change calculation and statistical significance testing using two independent biological replicates. A pseudocount of 1 was added to all FPKM values to avoid infinite fold changes. Adjusted values were log₂-transformed, and gene-wise Z-scores were calculated relative to the log₂ FPKM of the WT strain grown without isobutanol. |
+| Microsoft Excel and Cluster 3.0 | Excel: Not reported<br>Cluster: 3.0 | Hierarchical clustering of Z-scores using Cluster 3.0 and heatmap generation using Excel. Deletion mutant screen heatmaps used sorted tolerance factor data, with WT data positioned in the leftmost column. |
+| R, Bioconductor and EnhancedVolcano | Not reported | Volcano plot generation using data from two independent experiments. Each point represents a gene, with mean log₂ fold change (x-axis) and −log₁₀ *p*-value (y-axis). Dashed lines indicate significance thresholds of \|log₂ fold change\| > 1 and *p* = 0.05. |
+| Two-tailed Student's *t*-test | N/A | Evaluation of statistical significance. Error bars represent the standard error of the mean (SEM) of three, four or six independent experiments. |
 
 <br>
 
-**By us:**
-- R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+### Our pipeline software versions:
+- R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"  
 - RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
 
 R packages:
