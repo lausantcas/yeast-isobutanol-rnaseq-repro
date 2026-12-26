@@ -1,0 +1,6 @@
+comparison	up_modern	down_modern	up_paper	down_paper	total_modern	total_paper
+A_WT_iBuOH_vs_WT_ctrl	112	236	243	415	348	658
+B_gln3_iBuOH_vs_WT_iBuOH	13	53	83	133	66	216
+C_gln3_iBuOH_vs_gln3_ctrl	43	108	136	225	151	361
+D_gln3_ctrl_vs_WT_ctrl	0	8	35	145	8	180
+E_interaction_strain_x_isobutanol	5	8			13	

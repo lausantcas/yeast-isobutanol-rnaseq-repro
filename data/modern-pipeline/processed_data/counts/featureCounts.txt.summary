@@ -1,0 +1,15 @@
+Status	data/bam/ERR3450094.bam	data/bam/ERR3450095.bam	data/bam/ERR3450096.bam	data/bam/ERR3450097.bam	data/bam/ERR3450098.bam	data/bam/ERR3450099.bam	data/bam/ERR3450100.bam	data/bam/ERR3450101.bam
+Assigned	505508	262283	86361	390616	211662	584081	184501	244240
+Unassigned_Unmapped	0	0	0	0	0	0	0	0
+Unassigned_Read_Type	0	0	0	0	0	0	0	0
+Unassigned_Singleton	2	0	2	4	0	0	0	0
+Unassigned_MappingQuality	0	0	0	0	0	0	0	0
+Unassigned_Chimera	0	0	0	0	0	0	0	0
+Unassigned_FragmentLength	0	0	0	0	0	0	0	0
+Unassigned_Duplicate	0	0	0	0	0	0	0	0
+Unassigned_MultiMapping	4882844	3643418	2445061	6511976	2332080	3629942	2904342	2598519
+Unassigned_Secondary	0	0	0	0	0	0	0	0
+Unassigned_NonSplit	0	0	0	0	0	0	0	0
+Unassigned_NoFeatures	28120	15863	7533	25704	9732	29842	13334	16897
+Unassigned_Overlapping_Length	0	0	0	0	0	0	0	0
+Unassigned_Ambiguity	6471	2421	2487	6423	2600	6191	3259	4645

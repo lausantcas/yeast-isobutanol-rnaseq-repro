@@ -1,0 +1,381 @@
+---
+title: "RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (Saccharomyces
+  cerevisiae) - Modern Pipeline"
+author: "Luxjan Ketheeswaran"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 6)
+# this notebook lives in scripts/, so run everything from the repository root
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+## Introduction
+
+This notebook re-analyses the RNA-seq data from Kuroda et al. (2019) (ArrayExpress E-MTAB-8175) using a current RNA-seq workflow, rather than the TopHat/Cufflinks/Cuffdiff workflow used in the paper. Running both workflows on the same data shows whether the paper's conclusions depend on the tools that were used.
+
+The experiment compares wild type (BY4741) and *gln3Δ* *S. cerevisiae* grown for 12 h in SC medium with or without 1.3% (v/v) isobutanol, with two biological replicates per group (8 samples, Illumina MiSeq paired-end).
+
+## Computational method steps used in this pipeline
+
+The upstream steps are shell scripts in `scripts/modern_pipeline/` (run in order, or all together with `run_all.slurm` on an HPC). This notebook starts from the featureCounts output.
+
+1. Download the reference genome, annotation and GO annotations (`0_reference.sh`).
+2. Download the 16 FASTQ files from ENA and check their MD5 checksums (`1_download.sh`).
+3. Quality control and adapter/quality trimming (`2_qc_trim.sh`).
+4. Align reads to the genome (`3_star_align.sh`).
+5. Count fragments per gene (`4_featurecounts.sh`).
+6. Differential expression, figures, GO enrichment and comparison with the paper's own results (this notebook; also `5_deseq2.R` to `8_compare_with_paper.py`).
+
+## Software, Packages, and Data versions used in this pipeline:
+
+- *S. cerevisiae* (strain S288c) reference genome sequence (version R64-1-1, Ensembl release 113)  
+Same assembly as the paper, with Ensembl gene annotation (gene IDs are SGD systematic names).  
+[source link](https://ftp.ensembl.org/pub/release-113/)
+
+- FastQC (Version 0.13.0)  
+Quality control of the raw reads.  
+[source link](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
+- fastp (Version 1.4.0)  
+Adapter and quality trimming; reads shorter than 36 bp after trimming are removed.  
+[source link](https://github.com/OpenGene/fastp)
+
+- STAR (Version 2.7.11b)  
+Splice-aware alignment of reads to the reference genome, replacing TopHat. Run with `--genomeSAindexNbases 10` for the small yeast genome and a maximum intron size of 5 kb.  
+[source link](https://github.com/alexdobin/STAR)
+
+- SAMtools (Version 1.24)  
+Sorting and indexing of BAM files.  
+[source link](http://www.htslib.org/)
+
+- featureCounts, Subread (Version 2.1.1)  
+Counts read pairs per gene, replacing Cufflinks. The library is reverse-stranded, so `-s 2` is used; only alignments with MAPQ ≥ 10 are counted.  
+[source link](https://subread.sourceforge.net/)
+
+- DESeq2 (Version 1.46.0) and apeglm (Version 1.28.0)  
+Normalisation and differential expression from raw counts, replacing Cuffdiff. Genes are called significant at Benjamini–Hochberg adjusted p < 0.05 and |log2 fold change| > 1; the paper's rule (raw p < 0.05) is also reported for comparison. apeglm shrinks fold changes for low-count genes.  
+[source link](https://bioconductor.org/packages/DESeq2/)
+
+- EnhancedVolcano (Version 1.24.0) and pheatmap (Version 1.0.13)  
+Volcano plots and heatmaps. The heatmaps use the same Z-score approach as the paper, relative to WT without isobutanol, but replace Cluster3.0 and Excel.  
+[source link](https://bioconductor.org/packages/EnhancedVolcano/)
+
+- clusterProfiler with org.Sc.sgd.db, and goatools (Version 1.6.11)  
+GO term enrichment, replacing GO Term Finder.  
+[source link](https://bioconductor.org/packages/clusterProfiler/)
+
+- R (Version 4.4.3) with tidyverse (Version 2.0.0) and rmarkdown (Version 2.32)
+
+## Install packages (run once)
+
+```{r install, eval=FALSE}
+# Run this chunk by hand the first time (it is skipped when knitting).
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+BiocManager::install(c("DESeq2", "apeglm", "EnhancedVolcano",
+                       "clusterProfiler", "org.Sc.sgd.db"), update = FALSE)
+install.packages(c("tidyverse", "pheatmap", "ggrepel"))
+```
+
+```{r libraries}
+library(DESeq2)
+library(apeglm)
+library(EnhancedVolcano)
+library(pheatmap)
+library(ggrepel)
+library(tidyverse)
+```
+
+## The experiment
+
+Two strains (wild type BY4741 and *gln3Δ*) were each grown for 12 h in SC medium
+with or without 1.3% (v/v) isobutanol, with 2 biological replicates per group.
+
+```{r samples}
+samples <- read_tsv("data/raw_data/E-MTAB-8175_samples.tsv", show_col_types = FALSE) %>%
+  mutate(strain    = factor(strain,    levels = c("WT", "gln3")),
+         condition = factor(condition, levels = c("ctrl", "iBuOH")),
+         group     = factor(paste(strain, condition, sep = "_"),
+                            levels = c("WT_ctrl", "WT_iBuOH", "gln3_ctrl", "gln3_iBuOH")))
+samples %>% dplyr::select(sample, run, strain, condition, replicate, read_pairs)
+```
+
+## Load the counts
+
+featureCounts gives one row per gene and one column per BAM file. The first six
+columns are gene coordinates, which we don't need.
+
+```{r counts}
+fc <- read_tsv("data/processed_data/counts/featureCounts.txt", comment = "#", show_col_types = FALSE)
+counts <- fc %>% dplyr::select(-(Geneid:Length)) %>% as.matrix()
+rownames(counts) <- fc$Geneid
+colnames(counts) <- str_remove(basename(colnames(counts)), "\\.bam$")
+
+# put columns in the same order as the sample sheet and use readable names
+counts <- counts[, samples$run]
+colnames(counts) <- samples$sample
+
+genes <- read_tsv("data/processed_data/counts/gene_annotation.tsv", show_col_types = FALSE)
+dim(counts)
+```
+
+### How many reads were counted per sample?
+
+Most reads in this dataset are ribosomal RNA (the libraries were made from total
+RNA), so only a fraction of each library ends up on genes.
+
+```{r library-size, fig.height=4}
+tibble(sample = colnames(counts), fragments = colSums(counts)) %>%
+  left_join(samples, by = "sample") %>%
+  ggplot(aes(sample, fragments / 1e3, fill = group)) +
+  geom_col() + coord_flip() +
+  labs(y = "Fragments counted on genes (thousands)", x = NULL) +
+  theme_bw()
+```
+
+### Filter genes
+
+The paper excluded rRNA, tRNA and non-coding RNA, so we keep protein-coding genes
+and drop genes with almost no reads.
+
+```{r filter}
+keep <- rownames(counts) %in% genes$gene_id[genes$biotype == "protein_coding"] &
+        rowSums(counts) >= 10
+counts <- counts[keep, ]
+nrow(counts)
+```
+
+## DESeq2
+
+We model the four groups (`~ group`) and pull out each comparison as a contrast.
+
+```{r deseq}
+coldata <- as.data.frame(samples) %>% column_to_rownames("sample")
+dds <- DESeqDataSetFromMatrix(counts, coldata[colnames(counts), ], design = ~ group)
+dds <- DESeq(dds)
+resultsNames(dds)
+```
+
+### Sample-level QC
+
+The variance-stabilising transform (VST) puts counts on a log-like scale for plotting.
+
+```{r pca, fig.width=7, fig.height=5}
+vsd <- vst(dds, blind = TRUE)
+pca <- plotPCA(vsd, intgroup = "group", returnData = TRUE)
+pv  <- round(100 * attr(pca, "percentVar"))
+ggplot(pca, aes(PC1, PC2, colour = group, label = name)) +
+  geom_point(size = 3) + geom_text_repel(size = 3, show.legend = FALSE) +
+  labs(x = paste0("PC1 (", pv[1], "%)"), y = paste0("PC2 (", pv[2], "%)")) +
+  theme_bw()
+```
+
+PC1 separates samples by isobutanol treatment. `gln3_iBuOH_1` sits apart on PC2:
+it has the fewest counted reads (~86k), so it is the noisiest sample.
+
+```{r distances, fig.width=7, fig.height=5.5}
+d <- as.matrix(dist(t(assay(vsd))))
+pheatmap(d, annotation_col = data.frame(group = vsd$group, row.names = colnames(vsd)),
+         main = "Sample-to-sample distances (VST)")
+```
+
+### The four comparisons
+
+Thresholds:
+
+* **modern**: Benjamini–Hochberg adjusted p (FDR) < 0.05 and |log2FC| > 1
+* **paper**: raw p < 0.05 and |log2FC| > 1. The authors used this rule; it is
+  included only so the gene counts can be compared like for like.
+
+Fold changes are also shrunk with **apeglm**, which gives more reliable estimates for
+low-count genes. Shrinkage needs the comparison to be a model coefficient, so for
+each comparison we relevel the reference group and refit, which is quick.
+
+```{r contrasts}
+run_contrast <- function(num, ref) {
+  d2 <- dds
+  d2$group <- relevel(d2$group, ref = ref)
+  d2 <- DESeq(d2, quiet = TRUE)
+  coef <- paste0("group_", num, "_vs_", ref)
+  res    <- results(d2, name = coef, alpha = 0.05)
+  shrunk <- lfcShrink(d2, coef = coef, type = "apeglm", quiet = TRUE)
+  as.data.frame(res) %>%
+    rownames_to_column("gene_id") %>%
+    mutate(log2FC_shrunk = shrunk$log2FoldChange) %>%
+    left_join(genes %>% dplyr::select(gene_id, gene_name), by = "gene_id") %>%
+    mutate(sig_modern = !is.na(padj)   & padj   < 0.05 & abs(log2FoldChange) > 1,
+           sig_paper  = !is.na(pvalue) & pvalue < 0.05 & abs(log2FoldChange) > 1) %>%
+    arrange(pvalue)
+}
+
+comparisons <- list(
+  A_WT_iBuOH_vs_WT_ctrl     = c("WT_iBuOH",   "WT_ctrl"),
+  B_gln3_iBuOH_vs_WT_iBuOH  = c("gln3_iBuOH", "WT_iBuOH"),
+  C_gln3_iBuOH_vs_gln3_ctrl = c("gln3_iBuOH", "gln3_ctrl"),
+  D_gln3_ctrl_vs_WT_ctrl    = c("gln3_ctrl",  "WT_ctrl")
+)
+res <- map(comparisons, ~ run_contrast(.x[1], .x[2]))
+
+map_dfr(res, ~ tibble(
+  up_FDR      = sum(.x$sig_modern & .x$log2FoldChange > 0),
+  down_FDR    = sum(.x$sig_modern & .x$log2FoldChange < 0),
+  total_FDR   = sum(.x$sig_modern),
+  total_rawP  = sum(.x$sig_paper)), .id = "comparison")
+```
+
+The paper reports **234** genes changed in *gln3Δ* vs WT under isobutanol
+(comparison B). Under the same raw-p rule, DESeq2 finds a similar number. With FDR
+correction the number is much smaller; the paper's own Cuffdiff table also drops to
+64 (see the comparison section below).
+
+### Volcano plots (paper Fig 5A and 5B)
+
+```{r volcano-A, fig.width=9, fig.height=7}
+volcano <- function(r, title) {
+  r <- filter(r, !is.na(padj))
+  EnhancedVolcano(r, lab = r$gene_name, x = "log2FoldChange", y = "padj",
+                  pCutoff = 0.05, FCcutoff = 1, title = title,
+                  subtitle = "DESeq2; FDR < 0.05 and |log2FC| > 1",
+                  ylab = bquote(~-Log[10] ~ "adjusted p"),
+                  legendLabels = c("NS", "|log2FC| > 1", "FDR < 0.05", "FDR < 0.05 and |log2FC| > 1"),
+                  drawConnectors = TRUE, max.overlaps = 15, labSize = 3)
+}
+volcano(res$A_WT_iBuOH_vs_WT_ctrl, "Fig 5A: WT + isobutanol vs WT control")
+```
+
+```{r volcano-B, fig.width=9, fig.height=7}
+volcano(res$B_gln3_iBuOH_vs_WT_iBuOH, "Fig 5B: gln3\u0394 vs WT, both + isobutanol")
+```
+
+Top genes down in *gln3Δ* include classic GCN4 targets (*ARG1*, *ASN1*, *HIS4*,
+*ARG5,6*), as the paper's nitrogen-starvation model predicts:
+
+```{r top-B}
+res$B_gln3_iBuOH_vs_WT_iBuOH %>%
+  filter(sig_modern) %>%
+  dplyr::select(gene_id, gene_name, baseMean, log2FoldChange, log2FC_shrunk, padj) %>%
+  head(20)
+```
+
+### Interaction: does *gln3Δ* respond to isobutanol differently?
+
+A model with `strain * condition` tests directly whether the isobutanol effect
+depends on the strain.
+
+```{r interaction}
+ddsi <- DESeqDataSetFromMatrix(counts, coldata[colnames(counts), ],
+                               design = ~ strain * condition)
+ddsi <- DESeq(ddsi, quiet = TRUE)
+resi <- results(ddsi, name = "straingln3.conditioniBuOH", alpha = 0.05) %>%
+  as.data.frame() %>% rownames_to_column("gene_id") %>%
+  left_join(genes %>% dplyr::select(gene_id, gene_name), by = "gene_id") %>%
+  arrange(pvalue)
+resi %>% filter(padj < 0.05, abs(log2FoldChange) > 1) %>%
+  dplyr::select(gene_id, gene_name, log2FoldChange, padj)
+```
+
+## Pathway heatmaps (paper Fig S6/S7)
+
+The paper plotted log2(FPKM + 1) as a Z-score relative to WT without isobutanol.
+Here we use normalised counts averaged per group, with each gene centred on its
+WT-control mean. The gene sets come from GO annotations (`data/processed_data/go/gene_sets.tsv`).
+
+```{r heatmap-function}
+sets  <- read_tsv("data/processed_data/go/gene_sets.tsv", show_col_types = FALSE)
+lg    <- log2(counts(dds, normalized = TRUE) + 1)
+means <- sapply(levels(dds$group), function(g) rowMeans(lg[, dds$group == g, drop = FALSE]))
+
+pathway_heatmap <- function(set_name, title, max_genes = 50) {
+  ids <- intersect(sets$gene_id[sets$set == set_name], rownames(means))
+  m <- means[ids, , drop = FALSE]
+  m <- m[rowMeans(m) > 3, , drop = FALSE]
+  if (nrow(m) > max_genes) m <- m[order(-apply(m, 1, sd)), ][1:max_genes, ]
+  z <- (m - m[, "WT_ctrl"]) / apply(m, 1, sd)
+  rownames(z) <- genes$gene_name[match(rownames(z), genes$gene_id)]
+  pheatmap(z, cluster_cols = FALSE, fontsize_row = 7,
+           color = colorRampPalette(c("#2166ac", "white", "#b2182b"))(101),
+           breaks = seq(-3, 3, length.out = 102),
+           main = paste0(title, " (Z-score vs WT control)"))
+}
+```
+
+```{r heatmap-aa, fig.height=9}
+pathway_heatmap("amino_acid_biosynthesis", "Amino acid biosynthesis")
+```
+
+Amino acid biosynthesis genes are strongly induced by isobutanol in WT, and much
+less so in *gln3Δ*. This is the paper's central result.
+
+```{r heatmap-glycolysis, fig.height=6}
+pathway_heatmap("glycolysis", "Glycolysis")
+```
+
+## GO enrichment
+
+This uses clusterProfiler with the SGD annotation package. The background
+("universe") is the set of genes DESeq2 actually tested, which avoids inflated
+enrichment.
+
+```{r go, fig.width=9, fig.height=6}
+if (requireNamespace("clusterProfiler", quietly = TRUE) &&
+    requireNamespace("org.Sc.sgd.db", quietly = TRUE)) {
+  library(clusterProfiler)
+  library(org.Sc.sgd.db)
+  B <- res$B_gln3_iBuOH_vs_WT_iBuOH
+  universe <- B$gene_id[!is.na(B$padj)]
+  down_B <- B$gene_id[B$sig_modern & B$log2FoldChange < 0]
+  ego <- enrichGO(down_B, OrgDb = org.Sc.sgd.db, keyType = "ORF", ont = "BP",
+                  universe = universe, pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  print(head(as.data.frame(ego)[, c("Description", "GeneRatio", "p.adjust")], 10))
+  print(dotplot(ego, showCategory = 12) +
+          ggtitle("GO BP: genes down in gln3\u0394 vs WT under isobutanol"))
+} else {
+  message("clusterProfiler / org.Sc.sgd.db not installed: run the install chunk. ",
+          "The same analysis (with goatools) is in data/processed_data/go/.")
+}
+```
+
+## Comparison with the paper's own results
+
+The authors deposited their full Cuffdiff output with ArrayExpress. Here we
+compare it with our DESeq2 results for comparison B.
+
+```{r paper}
+paper <- read_tsv("data/raw_data/Summary_of_RNA-seq_analysis_of_duplicates.txt",
+                  col_names = FALSE, skip = 3, show_col_types = FALSE,
+                  locale = locale(encoding = "latin1"))
+# In the authors' table, columns 18-20 hold comparison B (gln3 iBuOH / WT iBuOH):
+# log2 fold change, p-value, adjusted p-value
+paperB <- paper %>%
+  transmute(gene_id = X1, paper_log2FC = as.numeric(X18),
+            paper_p = as.numeric(X19), paper_padj = as.numeric(X20)) %>%
+  filter(!is.na(paper_p))
+
+c(paper_rawP = sum(paperB$paper_p < 0.05 & abs(paperB$paper_log2FC) > 1),
+  paper_FDR  = sum(paperB$paper_padj < 0.05 & abs(paperB$paper_log2FC) > 1))
+```
+
+The paper's 234 genes come from raw p-values. With FDR correction their own table
+supports 64.
+
+```{r paper-scatter, fig.width=6, fig.height=6}
+both <- inner_join(paperB, res$B_gln3_iBuOH_vs_WT_iBuOH, by = "gene_id") %>%
+  filter(is.finite(paper_log2FC), abs(paper_log2FC) < 20)
+rho <- cor(both$paper_log2FC, both$log2FoldChange, method = "spearman")
+ggplot(both, aes(paper_log2FC, log2FoldChange)) +
+  geom_point(size = 0.6, alpha = 0.4) +
+  geom_abline(linetype = "dashed") +
+  coord_cartesian(xlim = c(-8, 8), ylim = c(-8, 8)) +
+  labs(x = "Paper log2FC (Cuffdiff)", y = "Our log2FC (DESeq2)",
+       title = sprintf("gln3\u0394 vs WT, isobutanol: Spearman rho = %.2f", rho)) +
+  theme_bw()
+```
+
+## Session info
+
+```{r session}
+sessionInfo()
+```
