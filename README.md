@@ -126,6 +126,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 ### Our pipeline software versions:
 - R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"  
 - RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
+- conda version 25.11.1
 
 For reproducing our packages and environments both in R and Conda, please refer to the [Conda README](env/README.md) and [renv README](renv/README.md) for instructions on restoring the environments.
 
