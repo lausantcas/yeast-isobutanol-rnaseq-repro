@@ -124,6 +124,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 <br>
 
 ### Our pipeline software versions:
+- S. cerevisiae S288C, assembly R64-1-1 (GCA_000146045.2), Ensembl release 2026-07
 - R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"  
 - RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
 - conda version 25.11.1
