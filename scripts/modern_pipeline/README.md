@@ -2,15 +2,6 @@
 
 This part of the project re-analyses the E-MTAB-8175 RNA-seq data with a current workflow (fastp → STAR → featureCounts → DESeq2), alongside the group's reproduction using the paper's original tools (TopHat → Cufflinks → Cuffdiff). The results are compared gene by gene with the authors' own Cuffdiff output, which they deposited with ArrayExpress.
 
-## Table of Contents
-- Using the Environments
-- Version Control
-- Running the Scripts
-- Results
-- Reproducibility Reflection
-- Sources & References
-- Author Contributions
-
 ## Using the Environments
 
 The command-line tools and R/Python packages are pinned in `env/modern_environment.yml`:
