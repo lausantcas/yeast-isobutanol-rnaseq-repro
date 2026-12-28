@@ -1,8 +1,6 @@
 ---
 title: "RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (Saccharomyces
   cerevisiae) - Modern Pipeline"
-author: "Luxjan Ketheeswaran"
-date: "`r Sys.Date()`"
 output: html_document
 ---
 

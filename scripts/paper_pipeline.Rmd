@@ -1,7 +1,5 @@
 ---
 title: "Reproducing Kuroda et al. (2019): full analysis (Pass 1, Pass 2 and comparisons)"
-author: "Afnan Amaireh (k25134252)"
-date: "`r format(Sys.Date(), '%d %B %Y')`"
 output:
   html_document:
     toc: true
