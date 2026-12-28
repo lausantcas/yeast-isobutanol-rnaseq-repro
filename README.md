@@ -9,7 +9,7 @@ Isobutanol is a promising biofuel alternative to ethanol due to its higher energ
 
 This project evaluates the reproducibility of these transcriptomic findings by reanalysing the raw RNA-seq dataset (E-MTAB-8175).
 
-Our aims were:
+Our aims were to:
 - Reconstruct the original RNA-seq pipeline as closely as possible using the published methodology.
 - Reproduce the reported transcriptional response to isobutanol in wild-type and _gln3Δ_ strains.
 - Assess whether the original biological conclusions remain consistent when using modern bioinformatics tools and alternative analytical approaches.
