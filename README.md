@@ -127,15 +127,13 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 | Two-tailed Student's *t*-test | N/A | Evaluation of statistical significance. Error bars represent the standard error of the mean (SEM) of three, four or six independent experiments. |
 
 
-
-### Our pipeline software versions:
+### Our overarching software versions:
 - S. cerevisiae S288C, assembly R64-1-1 (GCA_000146045.2), Ensembl release 2026-07
 - R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"  
 - RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
 - conda version 25.11.1
 
 ### Software and resources used in our RNA-seq analysis
-
 We analysed the same eight *Saccharomyces cerevisiae* libraries using two pipelines. The first reconstructed the workflow of [Kuroda et al. (2019)](https://doi.org/10.1016/j.cels.2019.10.006) as closely as possible. The second tested whether the findings held with newer software. We ran the modern workflow first on the same untrimmed reads and annotation for direct comparison, then with trimming, updated annotation and stricter statistical criteria.
 
 Versions below come from the project scripts, logs, notebooks and methods draft. NR means the exact version was not recorded for that run. Lockfile identifies a version saved for restoring the R project using the `renv`.
@@ -165,7 +163,6 @@ Versions below come from the project scripts, logs, notebooks and methods draft.
 | [R analysis and plotting](scripts/paper_pipeline.Rmd) | R 4.5.2 (methods draft)<br>Package versions NR for this run | EnhancedVolcano and ggplot2 produced volcano plots. Infinite fold changes were capped at ±10 for display only. pheatmap displayed gene-wise Z-scores calculated from log₂(FPKM + 1) across all eight libraries. |
 
 #### Pipeline 2 — Modern reanalysis
-
 The untrimmed comparison (Pass 2) kept the reconstruction's input reads, annotation and nominal thresholds. The main modern analysis used trimmed reads and protein-coding genes. Both retained duplicates and required at least ten counts per gene across all eight libraries.
 
 | Software / Resource | Version | Purpose and methodology |
