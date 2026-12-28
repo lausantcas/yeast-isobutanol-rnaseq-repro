@@ -96,8 +96,7 @@ yeast-isobutanol-rnaseq-repro/
 │   │   └── install_rseqc_sbatch.sh                           -> install RSeQC on HPC
 │   ├── Modern_Pipeline.Rmd                                   -> R markdown: DESeq2, figures, GO, comparison with paper
 │   ├── Modern_Pipeline.html                                  
-│   ├── paper_pipeline.Rmd                                    -> R markdown: reproduction of the authors' original analysis pipeline
-│   └── references.bib
+│   └── paper_pipeline.Rmd                                    -> R markdown: reproduction of the authors' original analysis pipeline
 ├── .Rprofile
 ├── .gitignore
 ├── README.md
