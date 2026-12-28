@@ -206,9 +206,6 @@ Data: ArrayExpress [E-MTAB-8175](https://www.ebi.ac.uk/biostudies/arrayexpress/s
 
 ## Author Contributions
 
-> TBD
->
-> Contributors:
 > - Laura Santos Casas
 > - Afnan Amaireh
 > - Luxjan Ketheeswaran
