@@ -202,7 +202,11 @@ Request access to edit :)
 
 ## Reproducibility Reflection
 
-> any changes we had to make, how reproducible the results really were, was the information in the publication sufficient?
+Technical reproduction was achievable, although incomplete reporting of library strandedness and alignment parameters required several assumptions. The original TopHat and Picard versions were unavailable, requiring substitutions. We documented these changes to support future reproduction.
+
+The reconstructed and modern pipelines identified 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction. The modern analysis also supported the original interpretation of a reduced nitrogen starvation response in *gln3Δ*. However, applying multiple-testing correction reduced the number of significant genes from 216 to 66 in the filtered modern analysis.
+
+Overall, the biological conclusions were broadly reproducible, although individual gene-level findings remained sensitive to methodological choices, including software selections, and statistical thresholds.
 
 ## Sources & References
 
