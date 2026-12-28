@@ -13,12 +13,12 @@ Our project aims to:
 
 ---
 ## Table of Contents
-- [File Tree](#file-tree)
+- [File Tree](#repository-file-tree)
 - [Using the Environments](#using-the-environments)
 - [Version Control](#version-control)
 - [Running the Scripts](#running-the-scripts)
 - [Reproducibility Reflection](#reproducibility-reflection)
-- [Sources & References](#sources-&-references)
+- [Sources & References](#sources--references)
 - [Author Contributions](#author-contributions)
 ---
 
