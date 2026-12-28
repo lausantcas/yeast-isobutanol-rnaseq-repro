@@ -94,8 +94,7 @@ yeast-isobutanol-rnaseq-repro/
 │   │   ├── install_pass2_sbatch.sh                           -> install pass2 environment on HPC
 │   │   ├── install_picard_sbatch.sh                          -> install Picard on HPC
 │   │   └── install_rseqc_sbatch.sh                           -> install RSeQC on HPC
-│   ├── Modern_Pipeline.Rmd                                   -> R markdown: DESeq2, figures, GO, comparison with paper
-│   ├── Modern_Pipeline.html                                  
+│   ├── Modern_Pipeline.Rmd                                   -> R markdown: DESeq2, figures, GO, comparison with paper                             
 │   └── paper_pipeline.Rmd                                    -> R markdown: reproduction of the authors' original analysis pipeline
 ├── .Rprofile
 ├── .gitignore
