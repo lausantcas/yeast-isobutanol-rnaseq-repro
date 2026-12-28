@@ -121,7 +121,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 | R, Bioconductor and EnhancedVolcano | Not reported | Volcano plot generation using data from two independent experiments. Each point represents a gene, with mean log₂ fold change (x-axis) and −log₁₀ *p*-value (y-axis). Dashed lines indicate significance thresholds of \|log₂ fold change\| > 1 and *p* = 0.05. |
 | Two-tailed Student's *t*-test | N/A | Evaluation of statistical significance. Error bars represent the standard error of the mean (SEM) of three, four or six independent experiments. |
 
-<br>
+
 
 ### Our pipeline software versions:
 - S. cerevisiae S288C, assembly R64-1-1 (GCA_000146045.2), Ensembl release 2026-07
