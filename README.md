@@ -189,7 +189,9 @@ The untrimmed comparison (Pass 2) kept the reconstruction's input reads, annotat
 
 ## Running the Scripts
 
-For further information on running each of our pipelines and results, please refer to the markdown documents found within the `scripts/` directory.
+For further information on running each of our pipelines and results, please refer to the markdown documents found within the `scripts/` directory. 
+
+We highly recommend to restore our envirnments used for this project prior to running any scripts. More information on this can be found in the [Conda env README](env/README.md) and the [R env README](renv/README.md) documents.
 
 ## Reproducibility Reflection
 
