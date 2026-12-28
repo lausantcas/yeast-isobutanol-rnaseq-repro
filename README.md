@@ -11,7 +11,7 @@ This project evaluates the reproducibility of these transcriptomic findings by r
 
 Our aims were:
 - Reconstruct the original RNA-seq pipeline as closely as possible using the published methodology.
-- Reproduce the reported transcriptional response to isobutanol in wild-type and gln3Δ strains.
+- Reproduce the reported transcriptional response to isobutanol in wild-type and _gln3Δ_ strains.
 - Assess whether the original biological conclusions remain consistent when using modern bioinformatics tools and alternative analytical approaches.
 
 Overall, our project found that both pipelines supported the original biological interpretation, identifying 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction, highlighting the influence of analytical choices on gene-level reproducibility.
