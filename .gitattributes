@@ -1,28 +1,18 @@
-# ============================================================
-# GitHub Linguist configuration
-# RNA-seq reproducibility analysis
-# ============================================================
-
 # Exclude generated HTML reports
 *.html linguist-generated=true
+*.html linguist-detectable=false
 
-# Include R Markdown analysis notebooks
+# Include R Markdown notebooks
 *.Rmd linguist-detectable=true
 *.Rmd linguist-language=RMarkdown
 
-# Identify HPC job submission scripts as Shell
+# Identify SLURM scripts as Shell
 *.slurm linguist-language=Shell
 
-# Exclude generated analysis outputs
-data/** linguist-generated=true
-figures/** linguist-generated=true
-
-# Exclude R package dependencies and environment files
+# Exclude external dependencies
 renv/** linguist-vendored=true
 renv.lock linguist-generated=true
 
-# Exclude Conda environment specifications
-env/**/*.yml linguist-detectable=false
-
-# Exclude generated log files
-*.log linguist-generated=true
+# Exclude generated outputs
+data/** linguist-generated=true
+figures/** linguist-generated=true
