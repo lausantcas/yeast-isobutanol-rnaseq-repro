@@ -129,7 +129,67 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 - RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
 - conda version 25.11.1
 
-For reproducing our packages and environments both in R and Conda, please refer to the [Conda README](env/README.md) and [renv README](renv/README.md) for instructions on restoring the environments.
+### Software and resources used in our RNA-seq analysis
+
+We analysed the same eight *Saccharomyces cerevisiae* libraries using two pipelines. The first reconstructed the workflow of [Kuroda et al. (2019)](https://doi.org/10.1016/j.cels.2019.10.006) as closely as possible. The second tested whether the findings held with newer software. We ran the modern workflow first on the same untrimmed reads and annotation for direct comparison, then with trimming, updated annotation and stricter statistical criteria.
+
+Versions below come from the project scripts, logs, notebooks and methods draft. NR means the exact version was not recorded for that run. Lockfile identifies a version saved for restoring the R project using the `renv`.
+
+#### Shared data and computing environment
+
+| Software / Resource | Version | Purpose and methodology |
+|---|---|---|
+| [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8175) / [European Nucleotide Archive](https://www.ebi.ac.uk/ena/browser/view/PRJEB33652) | E-MTAB-8175 / PRJEB33652 | Eight paired-end RNA-seq libraries (2 × 75 bp). Wild-type BY4741 and *gln3Δ* were grown with or without 1.3% isobutanol, with two biological replicates per group. |
+| [*S. cerevisiae* reference genome](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases) | S288C R64-1-1 | Both pipelines used the same genome assembly. The annotation releases are listed below. |
+| King's College London CREATE HPC, Bash and Slurm | NR | Shell scripts and scheduled jobs handled read processing and alignment on the cluster. |
+| [Conda](env/README.md) | 25.11.1 | Managed separate environments for the reconstruction and untrimmed comparison, and a single environment for the main modern workflow. |
+| [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) | 0.13.0 | Assessed base quality, adapter content and overrepresented sequences in the raw FASTQ files. |
+| [MultiQC](https://multiqc.info/) | Reconstruction 1.35<br>Modern 1.25.2 | Combined quality reports across samples. The saved modern report records the full version corresponding to the Conda specification of 1.25. |
+
+#### Pipeline 1 — Reconstruction of the published workflow (Pass 1)
+
+| Software / Resource | Version | Purpose and methodology |
+|---|---|---|
+| [SGD annotation via Ensembl](https://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/000/146/045/2/community/2018_10/) | 2018_10 | Supplied the FASTA and GTF files for both untrimmed analyses. The paper did not specify the annotation release. |
+| [TopHat](http://ccb.jhu.edu/software/tophat/index.shtml) and [Bowtie 2](https://bowtie-bio.sourceforge.net/bowtie2/) | TopHat 2.0.13<br>Bowtie 2 2.2.5 | Built the genome index and aligned untrimmed paired reads using the GTF annotation. TopHat 2.0.13 replaced the unavailable published version 2.0.9. |
+| [SAMtools](https://www.htslib.org/) | NR | Indexed BAM files and counted alignments overlapping annotated ribosomal RNA regions to assess rRNA carry-over. |
+| [UCSC utilities](scripts/paper_pipeline/06_strandedness.sh) and [RSeQC](https://rseqc.sourceforge.net/) | gtfToGenePred 502<br>genePredToBed 502<br>RSeQC 5.0.6 | Converted GTF annotations to BED and used `infer_experiment.py` on one library per strain. The observed orientation supported reverse-stranded analysis (`fr-firststrand`). |
+| [Picard MarkDuplicates](https://broadinstitute.github.io/picard/) | 1.126 | Removed positional duplicates before quantification. Version 1.126 replaced the published 1.105. A sensitivity analysis repeated Cuffdiff with duplicates retained. |
+| [Cufflinks](https://github.com/cole-trapnell-lab/cufflinks) | 2.2.1 | Estimated expression in fragments per kilobase of transcript per million mapped fragments (FPKM). A GTF mask excluded features annotated as rRNA, tRNA or ncRNA. |
+| [Cuffdiff](https://cole-trapnell-lab.github.io/cufflinks/cuffdiff/) | 2.2.1 | Tested differential expression between exposed *gln3Δ* and exposed wild type. We retained tests with status `OK` and applied nominal *p* < 0.05 and \|log₂ fold change\| > 1. A sensitivity analysis used *q* < 0.05. |
+| [R analysis and plotting](scripts/paper_pipeline.Rmd) | R 4.5.2 (methods draft)<br>Package versions NR for this run | EnhancedVolcano and ggplot2 produced volcano plots. Infinite fold changes were capped at ±10 for display only. pheatmap displayed gene-wise Z-scores calculated from log₂(FPKM + 1) across all eight libraries. |
+
+#### Pipeline 2 — Modern reanalysis
+
+The untrimmed comparison (Pass 2) kept the reconstruction's input reads, annotation and nominal thresholds. The main modern analysis used trimmed reads and protein-coding genes. Both retained duplicates and required at least ten counts per gene across all eight libraries.
+
+| Software / Resource | Version | Purpose and methodology |
+|---|---|---|
+| [Ensembl genome and annotation](https://ftp.ensembl.org/pub/release-113/) | Release 113 | Supplied the R64-1-1 FASTA and GTF for the main modern analysis. Pass 2 used the SGD 2018_10 files above. |
+| [fastp](https://github.com/OpenGene/fastp) | 1.4.0 | Detected paired-end adapters, trimmed reads and discarded reads shorter than 36 bp in the main modern analysis. |
+| [STAR](https://github.com/alexdobin/STAR) | Pass 2 2.7.10b<br>Main 2.7.11b | Performed splice-aware alignment. The main workflow used a genome index adjusted for yeast and a maximum intron length of 5 kb. |
+| [SAMtools](https://www.htslib.org/) | Pass 2 environment 1.25<br>Main 1.24 | Indexed coordinate-sorted BAM files in the main workflow. The Pass 2 version comes from its installation log. |
+| [featureCounts (Subread)](https://subread.sourceforge.net/) | 2.1.1 | Counted paired fragments per gene in reverse-stranded mode (`-s 2`). The main workflow additionally required both mates to align (`-B`) and at least one mate to have MAPQ ≥ 10 (`-Q 10`). |
+| [R](https://www.r-project.org/) and [DESeq2](https://bioconductor.org/packages/DESeq2/) | Pass 2 R 4.5.2, DESeq2 1.50.2 (methods draft)<br>Main R 4.4.3, DESeq2 1.46.0 | Normalised counts and tested differential expression. Pass 2 used the same nominal thresholds as Pass 1. The main analysis tested four pairwise contrasts and a strain-by-treatment interaction using Benjamini–Hochberg adjusted *p* < 0.05 and an absolute log₂ effect > 1. |
+| [apeglm](https://bioconductor.org/packages/apeglm/) | 1.28.0 | Produced shrunken log₂ fold changes for the main pairwise comparisons. The significance criteria used the original, unshrunk estimates. |
+| [EnhancedVolcano](https://bioconductor.org/packages/EnhancedVolcano/) and [pheatmap](https://cran.r-project.org/package=pheatmap) | EnhancedVolcano 1.24.0<br>pheatmap 1.0.13 | Plotted differential expression, sample distances and pathway heatmaps. Pathway heatmaps used log₂-transformed normalised counts centred on untreated wild type. |
+| [ggplot2](https://ggplot2.tidyverse.org/) and [ggrepel](https://cran.r-project.org/package=ggrepel) | ggplot2 4.0.5<br>ggrepel 0.9.8 | Plotted principal components for the 500 most variable genes after variance stabilisation and labelled individual samples. |
+| [tidyverse](https://www.tidyverse.org/) and [data.table](https://cran.r-project.org/package=data.table) | tidyverse 2.0.0<br>data.table NR | Managed sample metadata, count matrices and differential expression tables in the R notebook and standalone scripts. |
+| [GOATOOLS](https://github.com/tanghaibao/goatools) and [Gene Ontology](https://geneontology.org/) | GOATOOLS 1.6.11<br>GO and SGD annotation dates NR | Tested biological process enrichment separately for upregulated and downregulated genes using Fisher's exact test and Benjamini–Hochberg correction. Each background comprised genes with an adjusted *p* value for that contrast. |
+| [Python comparison script](scripts/modern_pipeline/8_compare_with_paper.py) | Python ≥3.10 (environment requirement)<br>NumPy, SciPy and Matplotlib NR | Matched gene identifiers to the deposited Cuffdiff results, calculated Spearman correlations and plotted agreement in fold changes. |
+
+#### R project, notebooks and reproducibility
+
+| Software / Resource | Version | Purpose and methodology |
+|---|---|---|
+| [RStudio](https://posit.co/products/open-source/rstudio/) and [renv](renv.lock) | RStudio 2026.12.1 build 304<br>renv 1.3.1 | Managed the shared R project and recorded its package environment for restoration. |
+| [R and Bioconductor project snapshot](renv.lock) | R 4.6.2<br>Bioconductor 3.24<br>DESeq2 1.54.2<br>EnhancedVolcano 1.32.0 | These versions describe the saved project environment. The individual analyses above used different R and package versions. |
+| [eulerr](https://cran.r-project.org/package=eulerr) and [readxl](https://readxl.tidyverse.org/) | eulerr 8.4.3 (lockfile)<br>readxl NR | Visualised overlap between gene lists and imported the published supplementary spreadsheet for the notebook comparison. |
+| [knitr](https://yihui.org/knitr/) and [rmarkdown](https://rmarkdown.rstudio.com/) | knitr 1.52<br>rmarkdown 2.32 | Rendered the analysis notebooks, figures and summary tables. |
+
+> **Reproducibility notes.** See the [Conda setup instructions](env/README.md) and the [R env setup instructions](renv/README.md) to reproduce our workflow and restore the environments used in this report. Please also see [Pass 1 and Pass 2 notebook](scripts/paper_pipeline.Rmd), [installation and run logs](data/paper_pipeline/logs/), [modern environment](env/modern_environment.yml) and [modern notebook with session information](scripts/Modern_Pipeline.html).
+>
+> Some Conda dependencies have no exact version constraint. The [modern R notebook](scripts/Modern_Pipeline.Rmd) also contains an optional enrichment analysis using clusterProfiler and org.Sc.sgd.db. The reported pathway tables were generated by the [GOATOOLS script](scripts/modern_pipeline/7_go.py).
 
 ## Running the Scripts
 
