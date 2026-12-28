@@ -5,7 +5,7 @@ Request access to edit :)
 
 # RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)
 
-Isobutanol is a promising biofuel alternative to ethanol due to its higher energy density and lower volatility. However, its toxicity to Saccharomyces cerevisiae limits industrial production. Kuroda et al. (2019) found that deleting GND1 or ZWF1 increased isobutanol sensitivity, while deleting GLN3 improved tolerance. Their RNA-seq analysis suggested that isobutanol triggers a nitrogen starvation response, which is reduced in gln3Δ cells.
+Isobutanol is a promising biofuel alternative to ethanol due to its higher energy density and lower volatility. However, its toxicity to Saccharomyces cerevisiae limits industrial production. Kuroda et al. (2019) found that deleting GND1 or ZWF1 increased isobutanol sensitivity, while deleting GLN3 improved tolerance. Their RNA-seq analysis suggested that isobutanol triggers a nitrogen starvation response, which is reduced in _gln3Δ_ cells.
 
 This project evaluates the reproducibility of these transcriptomic findings by reanalysing the raw RNA-seq dataset (E-MTAB-8175).
 
@@ -13,6 +13,8 @@ Our aims are to:
 - Reconstruct the original RNA-seq pipeline as closely as possible using the published methodology.
 - Reproduce the reported transcriptional response to isobutanol in wild-type and gln3Δ strains.
 - Assess whether the original biological conclusions remain consistent when using modern bioinformatics tools and alternative analytical approaches.
+
+Overall, our project found that both pipelines supported the original biological interpretation, identifying 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction, highlighting the influence of analytical choices on gene-level reproducibility.
 
 ---
 ## Table of Contents
