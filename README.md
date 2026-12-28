@@ -5,16 +5,14 @@ Request access to edit :)
 
 # RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)
 
-Isobutanol and other branched-chain alcohols are promising biofuels and gasoline substitutes, offering higher energy density, lower volatility, and strong compatibility with existing fuel infrastructure. 
-*Saccharomyces cerevisiae* is an attractive candidate for producing these biofuels as it is easy to genetically engineer, immune to phage contamination, and already present in most large-scale bioethanol production processes, which would make industrial transition faster and simpler.
-However, alcohol toxicity remains the major challenge, as while ethanol is known to disrupt cell membranes, ethanol tolerance cannot be used as an accurate predictor of the tolerance to isobutanol or other higher alcohols.
+Isobutanol is a promising biofuel alternative to ethanol due to its higher energy density and lower volatility. However, its toxicity to Saccharomyces cerevisiae limits industrial production. Kuroda et al. (2019) found that deleting GND1 or ZWF1 increased isobutanol sensitivity, while deleting GLN3 improved tolerance. Their RNA-seq analysis suggested that isobutanol triggers a nitrogen starvation response, which is reduced in gln3Δ cells.
 
-This collaborative repository reproduces the NGS analysis by Kuroda et al.'s paper which investigated how *S. cerevisiae* tolerates isobutanol. 
+This project evaluates the reproducibility of these transcriptomic findings by reanalysing the raw RNA-seq dataset (E-MTAB-8175).
 
-Our project aims to:
-* Rebuild the workflow independently using clearly annotated, reproducible code.
-* Present the findings in a structured scientific write-up supported by figures.
-* Evaluate reproducibility across both technical implementation and scientific conclusions.
+Our aims are to:
+- Reconstruct the original RNA-seq pipeline as closely as possible using the published methodology.
+- Reproduce the reported transcriptional response to isobutanol in wild-type and gln3Δ strains.
+- Assess whether the original biological conclusions remain consistent when using modern bioinformatics tools and alternative analytical approaches.
 
 ---
 ## Table of Contents
