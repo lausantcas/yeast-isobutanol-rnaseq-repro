@@ -126,13 +126,6 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 | R, Bioconductor and EnhancedVolcano | Not reported | Volcano plot generation using data from two independent experiments. Each point represents a gene, with mean log₂ fold change (x-axis) and −log₁₀ *p*-value (y-axis). Dashed lines indicate significance thresholds of \|log₂ fold change\| > 1 and *p* = 0.05. |
 | Two-tailed Student's *t*-test | N/A | Evaluation of statistical significance. Error bars represent the standard error of the mean (SEM) of three, four or six independent experiments. |
 
-
-### Our overarching software versions:
-- S. cerevisiae S288C, assembly R64-1-1 (GCA_000146045.2), Ensembl release 2026-07
-- R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"  
-- RStudio version 2026.12.1 Build 304, "Parrot Balsam" Release (fd16f5e3, 2026-12-18) for windows
-- conda version 25.11.1
-
 ### Software and resources used in our RNA-seq analysis
 We analysed the same eight *Saccharomyces cerevisiae* libraries using two pipelines. The first reconstructed the workflow of [Kuroda et al. (2019)](https://doi.org/10.1016/j.cels.2019.10.006) as closely as possible. The second tested whether the findings held with newer software. We ran the modern workflow first on the same untrimmed reads and annotation for direct comparison, then with trimming, updated annotation and stricter statistical criteria.
 
@@ -184,6 +177,7 @@ The untrimmed comparison (Pass 2) kept the reconstruction's input reads, annotat
 
 | Software / Resource | Version | Purpose and methodology |
 |---|---|---|
+| [R](https://www.r-project.org/) | 4.6.2 (2026-10-29 ucrt)<br>"Diversified Portfolio" | Programming environment used for project development and integration of the reproducible analysis notebooks. |
 | [RStudio](https://posit.co/products/open-source/rstudio/) and [renv](renv.lock) | RStudio 2026.12.1 build 304<br>renv 1.3.1 | Managed the shared R project and recorded its package environment for restoration. |
 | [R and Bioconductor project snapshot](renv.lock) | R 4.6.2<br>Bioconductor 3.24<br>DESeq2 1.54.2<br>EnhancedVolcano 1.32.0 | These versions describe the saved project environment. The individual analyses above used different R and package versions. |
 | [eulerr](https://cran.r-project.org/package=eulerr) and [readxl](https://readxl.tidyverse.org/) | eulerr 8.4.3 (lockfile)<br>readxl NR | Visualised overlap between gene lists and imported the published supplementary spreadsheet for the notebook comparison. |
