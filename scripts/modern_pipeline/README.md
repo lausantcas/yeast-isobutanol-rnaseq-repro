@@ -54,7 +54,7 @@ Notes:
 ## Results
 
 #### 1. Data quality: mostly ribosomal RNA
-Only **7–26% of reads map uniquely** (STAR); **72–92% multi-map**, almost all to the rDNA repeat on chromosome XII. For example, 84% of ERR3450095's alignments fall in XII:451–469 kb. The libraries were made from total RNA without rRNA depletion, which is why the authors excluded rRNA reads. After counting, each sample has **86k–584k fragments on genes**. That is low depth, especially for *gln3Δ* + isobutanol rep 1 (ERR3450096, 86k), which is also the outlier on PC2 of the PCA.
+Only 7–26% of reads map uniquely (STAR); 72–92% multi-map, almost all to the rDNA repeat on chromosome XII. For example, 84% of ERR3450095's alignments fall in XII:451–469 kb. The libraries were made from total RNA without rRNA depletion, which is why the authors excluded rRNA reads. After counting, each sample has 86k–584k fragments on genes. That is low depth, especially for *gln3Δ* + isobutanol rep 1 (ERR3450096, 86k), which is also the outlier on PC2 of the PCA.
 
 | Sample | Run | Read pairs | Unique % | Fragments counted |
 |---|---|---|---|---|
@@ -75,23 +75,23 @@ The paper's headline is **234 genes** changed in *gln3Δ* vs WT under isobutanol
 | Comparison | Paper, raw p | Ours, raw p | Paper, FDR | Ours, FDR | Spearman ρ of log2FC |
 |---|---|---|---|---|---|
 | A WT: isobutanol vs control (Fig 5A) | 606 | 658 | 202 | 348 | 0.83 |
-| **B *gln3Δ* vs WT, isobutanol (Fig 5B)** | **234** | **216** | **64** | **66** | 0.76 |
+| B *gln3Δ* vs WT, isobutanol (Fig 5B) | 234 | 216 | 64 | 66 | 0.76 |
 | C *gln3Δ*: isobutanol vs control (S7A) | 338 | 361 | 109 | 151 | 0.80 |
 | D *gln3Δ* vs WT, control (S7B) | 187 | 180 | 38 | 8 | 0.79 |
 
 All DE tests use |log2FC| > 1. "FDR" = Benjamini–Hochberg adjusted p < 0.05. The paper's FDR numbers come from the adjusted p-values in its own deposited table. Of the paper's FDR-significant genes we recover 94% (A), 71% (B), 85% (C) and 9% (D). See `data/processed_data/comparison/` and `figures/modern_pipeline/12_log2FC_ours_vs_paper.png`.
 
-**Key point for discussion:** with FDR correction, the paper's own data supports only **64**, not 234, genes for comparison B. About 70% of the headline number would not survive multiple-testing correction across ~6,500 tests. Comparison D (*gln3Δ* vs WT without isobutanol) is the least robust: it drops to 8 genes with DESeq2 at FDR < 0.05.
+Key point for discussion: with FDR correction, the paper's own data supports only 64, not 234, genes for comparison B. About 70% of the headline number would not survive multiple-testing correction across ~6,500 tests. Comparison D (*gln3Δ* vs WT without isobutanol) is the least robust: it drops to 8 genes with DESeq2 at FDR < 0.05.
 
 #### 3. Biology: the main claims hold
-- **WT + isobutanol induces amino acid biosynthesis** (GO:0008652; 24 of the 112 up genes; FDR 1.5×10⁻¹³) **and represses glycolysis** (GO:0006096; FDR 1.9×10⁻⁶). This matches Fig 5A and S6.
-- **Deleting *GLN3* blunts this response.** Amino acid biosynthesis is the top down-regulated class in *gln3Δ* vs WT under isobutanol (22 of 53 genes; FDR 4.6×10⁻²⁰). The most affected genes include classic GCN4 targets: *ARG1*, *ASN1*, *HIS4*, *ARG5,6*, *SNZ1*, *MUP1*, *MUP3*. Glycolytic genes (*TDH1*, *TDH2*, *ENO1*/*ENO2*) are relatively up. This matches Fig 5B and the paper's GLN3/GCN4 nitrogen-starvation model.
-- The **interaction test** finds 13 genes whose isobutanol response differs between strains (FDR < 0.05, |log2FC| > 1), led by *PDC5*, *MUP1*, *ZPS1*, *TDH1*, *ENO1* and *MET2*.
+- WT + isobutanol induces amino acid biosynthesis (GO:0008652; 24 of the 112 up genes; FDR 1.5×10⁻¹³) and represses glycolysis (GO:0006096; FDR 1.9×10⁻⁶). This matches Fig 5A and S6.
+- Deleting *GLN3* blunts this response. Amino acid biosynthesis is the top down-regulated class in *gln3Δ* vs WT under isobutanol (22 of 53 genes; FDR 4.6×10⁻²⁰). The most affected genes include classic GCN4 targets: *ARG1*, *ASN1*, *HIS4*, *ARG5,6*, *SNZ1*, *MUP1*, *MUP3*. Glycolytic genes (*TDH1*, *TDH2*, *ENO1*/*ENO2*) are relatively up. This matches Fig 5B and the paper's GLN3/GCN4 nitrogen-starvation model.
+- The interaction test finds 13 genes whose isobutanol response differs between strains (FDR < 0.05, |log2FC| > 1), led by *PDC5*, *MUP1*, *ZPS1*, *TDH1*, *ENO1* and *MET2*.
 - Heatmaps (`7`–`11` in `figures/modern_pipeline/`) show amino acid biosynthesis genes strongly induced in WT + isobutanol and much less so in *gln3Δ* + isobutanol.
 
 #### 4. Differences from the paper's methods section
 - Read length (75 bp, paired-end) matches the methods section.
-- The library is **reverse-stranded** (dUTP): featureCounts assigns 262k fragments with `-s 2` vs 21k with `-s 1`.
+- The library is reverse-stranded (dUTP): featureCounts assigns 262k fragments with `-s 2` vs 21k with `-s 1`.
 - The paper does not say which significance column it used. Its numbers only match raw p-values.
 
 
