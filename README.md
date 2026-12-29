@@ -108,7 +108,7 @@ Instruction on how to use the conda and R environments we created to follow FAIR
 
 | Software / Resource | Version | Purpose and methodology |
 |---|---|---|
-| [*S. cerevisiae* reference genome](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases) | R64-1-1 | Reference genome sequence of strain S288c obtained from the *Saccharomyces* Genome Database (SGD). |
+| [*S. cerevisiae* reference genome](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases) | R64-1-1 | Reference genome sequence of strain S288c obtained from the *Saccharomyces* Genome Database (SGD). Strain BY4741 |
 | [GO Term Finder](https://www.yeastgenome.org/goTermFinder) | Not reported | Gene Ontology (GO) term enrichment analysis. |
 | [TopHat](http://ccb.jhu.edu/software/tophat/index.shtml) | 2.0.9 | Alignment of RNA-seq reads to the *S. cerevisiae* reference genome. |
 | [PicardTools](http://broadinstitute.github.io/picard) | 1.105 | Sorting of mapped reads and removal of PCR duplicates. |
@@ -128,7 +128,7 @@ Versions below come from the project scripts, logs, notebooks and methods draft.
 | Software / Resource | Version | Purpose and methodology |
 |---|---|---|
 | [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8175) / [European Nucleotide Archive](https://www.ebi.ac.uk/ena/browser/view/PRJEB33652) | E-MTAB-8175 / PRJEB33652 | Eight paired-end RNA-seq libraries (2 × 75 bp). Wild-type BY4741 and *gln3Δ* were grown with or without 1.3% isobutanol, with two biological replicates per group. |
-| [*S. cerevisiae* reference genome](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases) | S288C R64-1-1 | Both pipelines used the same genome assembly. The annotation releases are listed below. |
+| [*S. cerevisiae* reference genome](https://downloads.yeastgenome.org/sequence/S288C_reference/genome_releases) | S288C R64-1-1, Strain BY4741 | Both pipelines used the same genome assembly. The annotation releases are listed below. |
 | King's College London CREATE HPC, Bash and Slurm | NR | Shell scripts and scheduled jobs handled read processing and alignment on the cluster. |
 | [Conda](env/README.md) | 25.11.1 | Managed separate environments for the reconstruction and untrimmed comparison, and a single environment for the main modern workflow. |
 | [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) | 0.13.0 | Assessed base quality, adapter content and overrepresented sequences in the raw FASTQ files. |
