@@ -1,12 +1,12 @@
 # RNA-seq Reproducibility Analysis: Isobutanol Tolerance in Yeast (*Saccharomyces cerevisiae*)
 
-Isobutanol is a promising biofuel alternative to ethanol due to its higher energy density and lower volatility. However, its toxicity to Saccharomyces cerevisiae limits industrial production. Kuroda et al. (2019) found that deleting GND1 or ZWF1 increased isobutanol sensitivity, while deleting GLN3 improved tolerance. Their RNA-seq analysis suggested that isobutanol triggers a nitrogen starvation response, which is reduced in _gln3Δ_ cells.
+Isobutanol is a promising biofuel alternative to ethanol due to its higher energy density and lower volatility. However, its toxicity to Saccharomyces cerevisiae limits industrial production. Kuroda et al. (2019) found that deleting _GND1_ or _ZWF1_ increased isobutanol sensitivity, while deleting _GLN3_ improved tolerance. Their RNA-seq analysis suggested that isobutanol triggers a nitrogen starvation response, which is reduced in _gln3_Δ cells.
 
 This project evaluates the reproducibility of these transcriptomic findings by reanalysing the raw RNA-seq dataset (E-MTAB-8175).
 
 Our aims were to:
 - Reconstruct the original RNA-seq pipeline as closely as possible using the published methodology.
-- Reproduce the reported transcriptional response to isobutanol in wild-type and _gln3Δ_ strains.
+- Reproduce the reported transcriptional response to isobutanol in wild-type and _gln3_Δ strains.
 - Assess whether the original biological conclusions remain consistent when using modern bioinformatics tools and alternative analytical approaches.
 
 Overall, our project found that both pipelines supported the original biological interpretation, identifying 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction, highlighting the influence of analytical choices on gene-level reproducibility.
@@ -189,7 +189,7 @@ We highly recommend to restore our envirnments used for this project prior to ru
 
 Technical reproduction was achievable, although incomplete reporting of library strandedness and alignment parameters required several assumptions. The original TopHat and Picard versions were unavailable, requiring substitutions. We documented these changes to support future reproduction.
 
-The reconstructed and modern pipelines identified 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction. The modern analysis also supported the original interpretation of a reduced nitrogen starvation response in *gln3Δ*. However, applying multiple-testing correction reduced the number of significant genes from 216 to 66 in the filtered modern analysis.
+The reconstructed and modern pipelines identified 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction. The modern analysis also supported the original interpretation of a reduced nitrogen starvation response in *gln3*Δ. However, applying multiple-testing correction reduced the number of significant genes from 216 to 66 in the filtered modern analysis.
 
 Overall, the biological conclusions were broadly reproducible, although individual gene-level findings remained sensitive to methodological choices, including software selections, and statistical thresholds.
 
