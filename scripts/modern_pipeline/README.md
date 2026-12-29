@@ -113,7 +113,3 @@ All DE tests use |log2FC| > 1. "FDR" = Benjamini–Hochberg adjusted p < 0.05. T
 Kuroda, K., Hammer, S. K., Watanabe, Y., Montaño López, J., et al. Critical Roles of the Pentose Phosphate Pathway and GLN3 in Isobutanol-Specific Tolerance in Yeast. *Cell Systems* 9, p. 534-547.e5 (2019) https://doi.org/10.1016/j.cels.2019.10.006.
 
 Data: ArrayExpress [E-MTAB-8175](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-8175); ENA PRJEB33652.
-
-## Author Contributions
-
-Modern pipeline: Luxjan Ketheeswaran (with AI assistance for coding).
