@@ -9,7 +9,7 @@ Our aims were to:
 - Reproduce the reported transcriptional response to isobutanol in wild-type and *gln3*Δ strains.
 - Assess whether the original biological conclusions remain consistent when using modern bioinformatics tools and alternative analytical approaches.
 
-Overall, our project found that both the reproduction and modern pipelines supported the original biological interpretation, identifying 242 and 229 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction, highlighting the influence of analytical choices on gene-level reproducibility.
+Overall, our project found that both the reproduction and modern pipelines supported the original biological interpretation, identifying 242 and 231 differentially expressed genes, respectively, compared with the 234 originally reported. Although only 147 genes were shared between pipelines, all agreed in expression direction, highlighting the influence of analytical choices on gene-level reproducibility.
 
 ---
 ## Table of Contents
